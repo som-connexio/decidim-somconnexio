@@ -1,38 +1,28 @@
 #!/bin/bash
 
-# Run rails by default if sidekiq is specified
-if [ -z "$RUN_RAILS" ] && [ -z "$RUN_SIDEKIQ" ]; then
-	RUN_RAILS=true
-	echo "⚠️ RUN_RAILS and RUN_SIDEKIQ are not set, defaulting to RUN_RAILS=true"
+if [ -z "$QUEUE_ADAPTER" ]; then
+	echo "⚠️ QUEUE_ADAPTER is not set, defaulting to solid_queue"
+fi
+export QUEUE_ADAPTER="${QUEUE_ADAPTER:-solid_queue}"
+
+if [ "$QUEUE_ADAPTER" != "solid_queue" ]; then
+	echo "⚠️ Solid Queue is disabled because QUEUE_ADAPTER is not solid_queue"
 fi
 
-if [ "$QUEUE_ADAPTER" != "sidekiq" ]; then
-	RUN_SIDEKIQ=false
-	echo "⚠️ Sidekiq is disabled because QUEUE_ADAPTER is not set to sidekiq"
-fi
+SOLID_QUEUE_IN_PUMA="${SOLID_QUEUE_IN_PUMA:-true}"
+case "${SOLID_QUEUE_IN_PUMA,,}" in
+	1|true|yes)
+		if [ "$QUEUE_ADAPTER" = "solid_queue" ]; then
+			echo "✅ Solid Queue is configured in Puma"
+		else
+			echo "⚠️ Solid Queue is not configured in Puma"
+		fi
+		;;
+	*) echo "⚠️ Solid Queue is not configured in Puma" ;;
+esac
 
-# ensure booleans
-if [ "$RUN_RAILS" == "true" ] || [ "$RUN_RAILS" == "1" ]; then
-	RUN_RAILS=true
-else
-	RUN_RAILS=false
-fi
-if [ "$RUN_SIDEKIQ" == "true" ] || [ "$RUN_SIDEKIQ" == "1" ]; then
-	RUN_SIDEKIQ=true
-else
-	RUN_SIDEKIQ=false
-fi
-
-if [ "$RUN_RAILS" == "true" ]; then
-	echo "✅ Running Rails"
-fi
-
-if [ "$RUN_SIDEKIQ" == "true" ]; then
-	echo "✅ Running Sidekiq"
-fi
-
-export RUN_RAILS
-export RUN_SIDEKIQ
+# Puma's configured PID file is under tmp/pids, which is removed during image cleanup.
+mkdir -p tmp/pids
 
 # Check all the gems are installed or fails.
 bundle check
@@ -45,12 +35,13 @@ fi
 
 # Check no migrations are pending migrations
 if [ -z "$SKIP_MIGRATIONS" ]; then
-	bundle exec rails db:migrate
+	bundle exec rails db:migrate || exit 1
+	echo "✅ Migrations are all up"
+	bundle exec rails data:migrate || exit 1
+	echo "✅ Data migrations are all up"
 else
 	echo "⚠️ Skipping migrations"
 fi
-
-echo "✅ Migrations are all up"
 
 echo "🚀 $@"
 exec "$@"
