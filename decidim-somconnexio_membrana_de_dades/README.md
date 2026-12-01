@@ -1,6 +1,6 @@
 # Decidim::SomConnexio
 
-Custom module membrana de dades for Som Connexio.
+Custom module Membrana de Dades for Som Connexio.
 
 Run with:
 

@@ -2,8 +2,6 @@
 
 $LOAD_PATH.push File.expand_path("lib", __dir__)
 
-require "decidim/somconnexio_membrana_de_dades/version"
-
 Gem::Specification.new do |s|
   s.version = "1.0"
   s.authors = ["Elvia Benedith"]
