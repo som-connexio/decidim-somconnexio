@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 require "rails_helper"
-require "decidim/saas/ateneu_bcn"
+require "decidim/somconnexio_membrana_de_dades"
 
 describe "SomconnexioMembranaDeDadesModule" do
   it "defines the SomconnexioMembranaDeDades module" do

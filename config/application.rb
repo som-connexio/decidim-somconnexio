@@ -10,7 +10,7 @@ require "decidim/rails"
 require "action_cable/engine"
 require "rails/test_unit/railtie"
 
-require "decidim/somconnexio_membrana_de_dades" if ENV["WITH_SOMCONNEXIO_MEMBRANA_DE_DADES"].present? 
+require "decidim/somconnexio_membrana_de_dades" if ENV["WITH_SOMCONNEXIO_MEMBRANA_DE_DADES"].present?
 
 # Require the gems listed in Gemfile, including any gems
 # you've limited to :test, :development, or :production.
