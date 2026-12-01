@@ -14,7 +14,17 @@ Decidim::Dev.dummy_app_path = File.expand_path(File.join(__dir__, ".."))
 
 require "decidim/dev/test/base_spec_helper"
 
-# Add additional requires below this line. Rails is not loaded until this point!
+# Chrome 158 rejects Capybara's Storage.clearDataForOrigin call with origin "*".
+# Use the base Selenium reset, which clears cookies and storage for the current origin.
+Capybara::Selenium::Driver::ChromeDriver.class_eval do
+  def reset!
+    return unless @browser
+
+    switch_to_window(window_handles.first)
+    window_handles.slice(1..).each { |win| close_window(win) }
+    super
+  end
+end
 
 # Requires supporting ruby files with custom matchers and macros, etc, in
 # spec/support/ and its subdirectories. Files matching `spec/**/*_spec.rb` are
@@ -35,8 +45,7 @@ require "decidim/dev/test/base_spec_helper"
 # If you are not using ActiveRecord, you can remove these lines.
 begin
   ActiveRecord::Migration.maintain_test_schema!
-rescue ActiveRecord::PendingMigrationError => e
-  puts e.to_s.strip
+rescue ActiveRecord::PendingMigrationError
   exit 1
 end
 RSpec.configure do |config|

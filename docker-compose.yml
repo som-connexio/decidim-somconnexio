@@ -1,6 +1,6 @@
 services:
   traefik:
-    image: traefik:v3.3
+    image: traefik:v3.6
     container_name: traefik
     command:
       # - --log.level=DEBUG
@@ -54,13 +54,10 @@ services:
     env_file:
       - .env
     environment:
-      - RUN_RAILS=true
-      - RUN_SIDEKIQ=true
       - DATABASE_URL=${DATABASE_URL:-postgres://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-decidim}@db/${POSTGRES_DB:-decidim}}
       - SECRET_KEY_BASE=${SECRET_KEY_BASE:-132a6ee88fe7cbc9bfd8f6dfeda5casdf03d0278e16dd40ec199109acde7fdda524d495a013d20e2b962dbafb61234136278ea6d6ac2c134776bd445da9671e}
       - DECIDIM_FORCE_SSL=${DECIDIM_FORCE_SSL:-false}
-      - QUEUE_ADAPTER=${QUEUE_ADAPTER:-sidekiq}
-      - REDIS_URL=${REDIS_URL:-redis://redis:6379/0}
+      - QUEUE_ADAPTER=${QUEUE_ADAPTER:-solid_queue}
       - WEB_CONCURRENCY=${WEB_CONCURRENCY:-2}
       - LOG_LEVEL=${LOG_LEVEL:-info}
       - DECIDIM_ENABLE_HTML_HEADER_SNIPPETS
@@ -102,13 +99,7 @@ services:
       - POSTGRES_DB=${POSTGRES_DB:-decidim}
     volumes:
       - pg_data:/var/lib/postgresql/data
-    restart: ${RESTART_POLICY:-always}
-  redis:
-    container_name: redis
-    image: redis
-    volumes:
-      - redis_data:/data
-    restart: ${RESTART_POLICY:-always}
+    restart: ${RESTART_POLICY:-unless-stopped}
   db_backup:
     image: tiredofit/db-backup
     container_name: db_backup
@@ -134,4 +125,3 @@ services:
       - DB01_NAME=${POSTGRES_DB:-decidim}
 volumes:
   pg_data:
-  redis_data:
