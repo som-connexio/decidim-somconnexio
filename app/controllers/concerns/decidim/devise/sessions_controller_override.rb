@@ -9,12 +9,12 @@ module Decidim
         alias_method :original_after_sign_out_path_for, :after_sign_out_path_for
         alias_method :original_destroy, :destroy
 
-        def destroy
+        def destroy # rubocop:disable Decidim/EnforcePermissionTo
           @user = current_user
           original_destroy
         end
 
-        def after_sign_out_path_for(resource)
+        def after_sign_out_path_for(resource) # rubocop:disable Decidim/EnforcePermissionTo
           url = ENV.fetch("ODOO_SIGN_OUT_URL", nil)
           if @user.odoo_identity? && url
             url

@@ -50,6 +50,8 @@ module Decidim
               end
             end
 
+            protected
+
             def grant_and_redirect(participant)
               authorization.grant!
               if participant
