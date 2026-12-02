@@ -78,9 +78,9 @@ jobs:
           DATABASE_PASSWORD: postgres
 
       - name: Run Somconnexio Membrana De Dades RSpec
-        run: bundle exec rspec decidim-somconnexio_membrana_de_dades/spec/
+        run: bundle exec rspec decidim-somconnexio-membrana_de_dades/spec/
         env:
-          WITH_SOMCONNEXIO_MEMBRANA_DE_DADES: 1
+          WITH_MEMBRANA_DE_DADES: 1
 
       - name: Lint Ruby files
         run: bundle exec rubocop -P

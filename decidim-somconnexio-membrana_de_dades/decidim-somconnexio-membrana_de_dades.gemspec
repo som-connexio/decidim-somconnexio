@@ -10,7 +10,7 @@ Gem::Specification.new do |s|
   s.homepage = ""
   s.required_ruby_version = ">= 3.4"
 
-  s.name = "decidim-somconnexio_membrana_de_dades"
+  s.name = "decidim-somconnexio-membrana_de_dades"
   s.summary = "Decidim Somconnexio Membrana De Dades extension"
   s.description = ""
 
