@@ -6,7 +6,6 @@ module Decidim
       class Engine < ::Rails::Engine
         isolate_namespace Decidim::Somconnexio::MembranaDeDades
 
-        paths["db/migrate"] = nil
         paths["lib/tasks"] = nil
       end
     end

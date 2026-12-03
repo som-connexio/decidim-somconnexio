@@ -10,3 +10,9 @@ en:
             index:
               empty: There are no companies yet.
               title: Companies table
+        admin_log:
+          company:
+            consolidate: "%{user_name} consolidated the company %{resource_name}"
+            create: "%{user_name} created the company %{resource_name}"
+            delete: "%{user_name} deleted the company %{resource_name}"
+            update: "%{user_name} updated the company %{resource_name}"

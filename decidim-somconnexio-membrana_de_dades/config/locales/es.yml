@@ -11,3 +11,9 @@ es:
             index:
               empty: Todavía no hay empresas.
               title: Tabla de empresas
+        admin_log:
+          company:
+            consolidate: "%{user_name} ha consolidado la empresa %{resource_name}"
+            create: "%{user_name} ha creado la empresa %{resource_name}"
+            delete: "%{user_name} ha eliminado la empresa %{resource_name}"
+            update: "%{user_name} ha actualizado la empresa %{resource_name}"

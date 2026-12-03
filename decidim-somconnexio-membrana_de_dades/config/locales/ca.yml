@@ -11,3 +11,9 @@ ca:
             index:
               empty: Encara no hi ha empreses.
               title: Taula d'empreses
+        admin_log:
+          company:
+            consolidate: "%{user_name} ha consolidat l'empresa %{resource_name}"
+            create: "%{user_name} ha creat l'empresa %{resource_name}"
+            delete: "%{user_name} ha eliminat l'empresa %{resource_name}"
+            update: "%{user_name} ha actualitzat l'empresa %{resource_name}"
