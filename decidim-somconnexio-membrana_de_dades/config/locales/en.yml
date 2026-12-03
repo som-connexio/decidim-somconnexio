@@ -1,0 +1,12 @@
+en:
+  decidim:
+    admin:
+      menu:
+        membrana_de_dades: Membrana de dades
+    somconnexio:
+      membrana_de_dades:
+        admin:
+          companies:
+            index:
+              empty: There are no companies yet.
+              title: Companies table

@@ -1,0 +1,13 @@
+---
+ca:
+  decidim:
+    admin:
+      menu:
+        membrana_de_dades: Membrana de dades
+    somconnexio:
+      membrana_de_dades:
+        admin:
+          companies:
+            index:
+              empty: Encara no hi ha empreses.
+              title: Taula d'empreses
