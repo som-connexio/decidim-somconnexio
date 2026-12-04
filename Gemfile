@@ -15,6 +15,8 @@ gem "decidim-elections", DECIDIM_VERSION
 gem "decidim-odoo", github: "openpoke/decidim-module-odoo", branch: "main"
 gem "decidim-pokecode", github: "openpoke/decidim-module-pokecode", branch: "main"
 gem "decidim-term_customizer", github: "openpoke/decidim-module-term_customizer", branch: "main"
+# Somconnexio Membrana De Dades gem local
+gem "decidim-somconnexio-membrana_de_dades", path: "decidim-somconnexio-membrana_de_dades", require: false
 
 gem "bootsnap", "~> 1.7"
 gem "omniauth-keycloak", "~> 1.5"

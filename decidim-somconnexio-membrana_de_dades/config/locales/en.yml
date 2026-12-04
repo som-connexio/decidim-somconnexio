@@ -1,0 +1,24 @@
+en:
+  decidim:
+    admin:
+      menu:
+        membrana_de_dades: Membrana de dades
+    somconnexio:
+      membrana_de_dades:
+        admin:
+          companies:
+            index:
+              dpo_email: DPO email
+              empty: There are no companies yet.
+              included_in_question: Included in the question
+              name: Company name
+              pending: Pending
+              reported_calls: Reported calls
+              reported_complaints: Reported complaints
+              title: Companies table
+        admin_log:
+          company:
+            consolidate: "%{user_name} consolidated the company %{resource_name}"
+            create: "%{user_name} created the company %{resource_name}"
+            delete: "%{user_name} deleted the company %{resource_name}"
+            update: "%{user_name} updated the company %{resource_name}"

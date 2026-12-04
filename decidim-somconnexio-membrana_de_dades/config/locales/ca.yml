@@ -1,0 +1,25 @@
+---
+ca:
+  decidim:
+    admin:
+      menu:
+        membrana_de_dades: Membrana de dades
+    somconnexio:
+      membrana_de_dades:
+        admin:
+          companies:
+            index:
+              dpo_email: Correu DPD
+              empty: Encara no hi ha empreses.
+              included_in_question: Inclou la pregunta
+              name: Nom empresa
+              pending: Pendent
+              reported_calls: Nº trucades reportades
+              reported_complaints: Nº trucades denunciades
+              title: Taula d'empreses
+        admin_log:
+          company:
+            consolidate: "%{user_name} ha consolidat l'empresa %{resource_name}"
+            create: "%{user_name} ha creat l'empresa %{resource_name}"
+            delete: "%{user_name} ha eliminat l'empresa %{resource_name}"
+            update: "%{user_name} ha actualitzat l'empresa %{resource_name}"

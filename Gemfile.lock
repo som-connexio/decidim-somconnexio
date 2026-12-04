@@ -245,6 +245,11 @@ GIT
     decidim-verifications (0.32.3)
       decidim-core (= 0.32.3)
 
+PATH
+  remote: decidim-somconnexio-membrana_de_dades
+  specs:
+    decidim-somconnexio-membrana_de_dades (1.0)
+
 GEM
   remote: https://rubygems.org/
   specs:
@@ -1202,6 +1207,7 @@ DEPENDENCIES
   decidim-elections!
   decidim-odoo!
   decidim-pokecode!
+  decidim-somconnexio-membrana_de_dades!
   decidim-term_customizer!
   letter_opener_web
   omniauth-keycloak (~> 1.5)
@@ -1299,6 +1305,7 @@ CHECKSUMS
   decidim-participatory_processes (0.32.3)
   decidim-pokecode (0.4.1)
   decidim-proposals (0.32.3)
+  decidim-somconnexio-membrana_de_dades (1.0)
   decidim-surveys (0.32.3)
   decidim-system (0.32.3)
   decidim-term_customizer (0.32)
