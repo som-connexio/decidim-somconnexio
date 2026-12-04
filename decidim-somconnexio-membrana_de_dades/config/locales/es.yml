@@ -9,7 +9,13 @@ es:
         admin:
           companies:
             index:
+              dpo_email: Correo DPD
               empty: Todavía no hay empresas.
+              included_in_question: Incluye la pregunta
+              name: Nombre empresa
+              pending: Pendiente
+              reported_calls: Nº llamadas reportadas
+              reported_complaints: Nº llamadas denunciadas
               title: Tabla de empresas
         admin_log:
           company:

@@ -6,5 +6,43 @@
     </h1>
   </div>
 
-  <p><%= t(".empty") %></p>
+  <% if companies.any? %>
+    <div class="table-stacked">
+      <table class="table-list">
+        <thead>
+          <tr>
+            <th><%= t(".name") %></th>
+            <th><%= t(".reported_calls") %></th>
+            <th><%= t(".reported_complaints") %></th>
+            <th><%= t(".dpo_email") %></th>
+            <th><%= t(".included_in_question") %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% companies.each do |company| %>
+            <tr data-company-id="<%= company.id %>">
+              <td data-label="<%= t(".name") %>">
+                <%= translated_attribute(company.name) %>
+              </td>
+              <td data-label="<%= t(".reported_calls") %>">
+                <%= reported_calls_count.fetch(company.id, 0) %>
+              </td>
+              <td data-label="<%= t(".reported_complaints") %>">
+                0
+              </td>
+              <td data-label="<%= t(".dpo_email") %>">
+                <%= company.dpo_email.presence || t(".pending") %>
+              </td>
+              <td data-label="<%= t(".included_in_question") %>">
+                <%= humanize_boolean company.included_in_question? %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <p><%= t(".empty") %></p>
+  <% end %>
 </div>
+<%= decidim_paginate companies %>

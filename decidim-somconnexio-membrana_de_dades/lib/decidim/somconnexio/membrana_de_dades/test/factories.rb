@@ -12,6 +12,14 @@ FactoryBot.define do
     association :organization
     name { generate_localized_word(:string, skip_injection:) }
     dpo_email { "dpo@example.com" }
+
+    trait :pending do
+      status { :pending }
+    end
+
+    trait :published do
+      status { :published }
+    end
   end
 
   factory :company_alias, class: "Decidim::Somconnexio::MembranaDeDades::CompanyAlias" do

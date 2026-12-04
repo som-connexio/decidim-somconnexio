@@ -39,6 +39,10 @@ module Decidim
           name.to_s.squish.downcase
         end
 
+        def self.normalized_name_sql(column)
+          Arel.sql("LOWER(TRIM(REGEXP_REPLACE(#{column}, '\\s+', ' ', 'g')))")
+        end
+
         def self.log_presenter_class_for(_log)
           Decidim::Somconnexio::MembranaDeDades::AdminLog::CompanyPresenter
         end
