@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 require "decidim/core/test/factories"
+require "decidim/forms/test/factories"
+require "decidim/participatory_processes/test/factories"
 
 FactoryBot.define do
   factory :company, class: "Decidim::Somconnexio::MembranaDeDades::Company" do
@@ -17,6 +19,7 @@ FactoryBot.define do
       skip_injection { false }
     end
     association :company
+    organization { company.organization }
     normalized_name { generate_localized_word(:string, skip_injection:) }
   end
 end

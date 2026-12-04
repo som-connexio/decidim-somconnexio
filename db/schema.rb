@@ -1765,10 +1765,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_100709) do
   end
 
   create_table "decidim_somconnexio_membrana_de_dades_company_aliases", force: :cascade do |t|
+    t.bigint "decidim_organization_id", null: false
     t.bigint "decidim_somconnexio_membrana_de_dades_company_id", null: false
-    t.string "normalized_name"
+    t.string "normalized_name", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["decidim_organization_id", "normalized_name"], name: "index_membrana_de_dades_company_aliases_on_org_and_name", unique: true
     t.index ["decidim_somconnexio_membrana_de_dades_company_id"], name: "index_membrana_de_dades_company_aliases_on_company_id"
   end
 
@@ -2341,6 +2343,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_100709) do
   add_foreign_key "decidim_scopes", "decidim_scopes", column: "parent_id"
   add_foreign_key "decidim_somconnexio_membrana_de_dades_companies", "decidim_forms_response_options"
   add_foreign_key "decidim_somconnexio_membrana_de_dades_companies", "decidim_organizations"
+  add_foreign_key "decidim_somconnexio_membrana_de_dades_company_aliases", "decidim_organizations"
   add_foreign_key "decidim_somconnexio_membrana_de_dades_company_aliases", "decidim_somconnexio_membrana_de_dades_companies"
   add_foreign_key "decidim_static_pages", "decidim_organizations"
   add_foreign_key "decidim_taxonomy_filter_items", "decidim_taxonomies", column: "taxonomy_item_id"
