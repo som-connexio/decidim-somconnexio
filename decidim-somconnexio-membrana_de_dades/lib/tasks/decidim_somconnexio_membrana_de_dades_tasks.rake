@@ -30,4 +30,22 @@ namespace :decidim_somconnexio_membrana_de_dades do
 
     puts "Done. Created #{created} pending companies."
   end
+
+  desc "Register published companies from the response options of the company question"
+  task register_published_companies: :environment do
+    question_id = Decidim::Somconnexio::MembranaDeDades.company_question_id
+    question = Decidim::Forms::Question.find_by(id: question_id) if question_id.present?
+
+    if question.blank?
+      puts "Company question not found. Set MEMBRANA_DE_DADES_COMPANY_QUESTION_ID."
+      next
+    end
+
+    puts "Processing the response options of question #{question.id}..."
+
+    Decidim::Somconnexio::MembranaDeDades::RegisterPublishedCompanies.call(question) do
+      on(:ok) { |companies| puts "Done. Created #{companies.size} published companies." }
+      on(:invalid) { puts "The organization of question #{question.id} was not found." }
+    end
+  end
 end

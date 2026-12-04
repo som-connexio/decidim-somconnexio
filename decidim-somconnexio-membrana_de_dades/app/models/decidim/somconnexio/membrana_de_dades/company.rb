@@ -29,7 +29,6 @@ module Decidim
                  dependent: :destroy
 
         validates :name, presence: true
-        validates :dpo_email, presence: true, if: :published?
         validates :dpo_email, "valid_email_2/email": true, allow_blank: true
         validates :decidim_forms_response_option_id, uniqueness: true, allow_nil: true
 
