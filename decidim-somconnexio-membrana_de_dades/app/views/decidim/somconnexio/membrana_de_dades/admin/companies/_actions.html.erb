@@ -1,0 +1,16 @@
+<button type="button" data-controller="dropdown" data-target="actions-post-<%= company.id %>" aria-label="<%= t("decidim.admin.actions.actions_label", resource: translated_attribute(company.name)) %>">
+  <%= icon "more-fill", class: "text-secondary" %>
+</button>
+
+<div class="inline-block relative">
+  <ul id="actions-post-<%= company.id %>" class="dropdown dropdown__action" aria-hidden="true">
+    <% if allowed_to? :update, :company, company: company %>
+      <li class="dropdown__item">
+        <%= link_to edit_company_path(company), class: "dropdown__button" do %>
+          <%= icon "pencil-line" %>
+          <%= t("actions.edit", scope: "decidim.somconnexio.membrana_de_dades.admin.companies") %>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+</div>

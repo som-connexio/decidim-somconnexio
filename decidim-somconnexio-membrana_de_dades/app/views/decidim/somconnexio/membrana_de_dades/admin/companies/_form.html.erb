@@ -1,0 +1,18 @@
+<div class="form__wrapper">
+  <div class="card pt-4">
+    <div class="card-section">
+      <div class="row column">
+        <%= form.translated :text_field, :name, label: t("decidim.somconnexio.membrana_de_dades.admin.companies.form.name") %>
+      </div>
+      <div class="row column">
+        <%= form.text_field :dpo_email, label: t("decidim.somconnexio.membrana_de_dades.admin.companies.form.dpo_email") %>
+      </div>
+      <div class="row column">
+        <%= form.text_field :legal_name, label: t("decidim.somconnexio.membrana_de_dades.admin.companies.form.legal_name") %>
+      </div>
+      <div class="row column">
+        <%= form.text_field :category, label: t("decidim.somconnexio.membrana_de_dades.admin.companies.form.category") %>
+      </div>
+    </div>
+  </div>
+</div>

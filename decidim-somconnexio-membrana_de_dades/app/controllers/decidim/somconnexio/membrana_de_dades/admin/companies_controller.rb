@@ -7,19 +7,49 @@ module Decidim
         class CompaniesController < ApplicationController
           include Decidim::Paginable
 
-          helper_method :companies, :reported_calls_count
-          before_action { enforce_permission_to :read, :company }
+          helper_method :companies, :company, :reported_calls_count
+          before_action(only: :index) { enforce_permission_to :read, :company }
 
           def index; end
 
+          def edit
+            enforce_permission_to(:update, :company, company:)
+            @form = form(CompanyForm).from_model(company, company:)
+          end
+
+          def update
+            enforce_permission_to(:update, :company, company:)
+            @form = form(CompanyForm).from_params(params, company:)
+
+            UpdateCompany.call(@form, company) do
+              on(:ok) do
+                flash[:notice] = I18n.t("companies.update.success", scope: "decidim.somconnexio.membrana_de_dades.admin")
+                redirect_to companies_path
+              end
+
+              on(:invalid) do
+                flash.now[:alert] = I18n.t("companies.update.invalid", scope: "decidim.somconnexio.membrana_de_dades.admin")
+                render :edit, status: :unprocessable_content
+              end
+            end
+          end
+
           private
+
+          def organization_companies
+            Company.where(organization: current_organization)
+          end
 
           def companies
             @companies ||= paginate(
-              Company.where(organization: current_organization)
-                     .order(Arel.sql("CASE status WHEN 'pending' THEN 0 ELSE 1 END"))
-                     .ordered
+              organization_companies
+                .order(Arel.sql("CASE status WHEN 'pending' THEN 0 ELSE 1 END"))
+                .ordered
             )
+          end
+
+          def company
+            @company ||= organization_companies.find(params[:id])
           end
 
           def reported_calls_count

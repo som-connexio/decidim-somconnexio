@@ -8,6 +8,17 @@ ca:
       membrana_de_dades:
         admin:
           companies:
+            actions:
+              edit: "Edita l'empresa"
+              title: Accions
+            edit:
+              title: "Edita l'empresa"
+              update: Actualitza
+            form:
+              category: Categoria
+              dpo_email: Correu DPD
+              legal_name: Raó social
+              name: Nom empresa
             index:
               dpo_email: Correu DPD
               empty: Encara no hi ha empreses.
@@ -17,6 +28,9 @@ ca:
               reported_calls: Nº trucades reportades
               reported_complaints: Nº trucades denunciades
               title: Taula d'empreses
+            update:
+              invalid: "S'ha produït un error en actualitzar l'empresa."
+              success: "L'empresa s'ha actualitzat correctament."
         admin_log:
           company:
             consolidate: "%{user_name} ha consolidat l'empresa %{resource_name}"

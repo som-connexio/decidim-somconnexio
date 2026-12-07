@@ -8,6 +8,17 @@ es:
       membrana_de_dades:
         admin:
           companies:
+            actions:
+              edit: Editar la empresa
+              title: Acciones
+            edit:
+              title: Editar la empresa
+              update: Actualizar
+            form:
+              category: Categoría
+              dpo_email: Correo DPD
+              legal_name: Razón social
+              name: Nombre empresa
             index:
               dpo_email: Correo DPD
               empty: Todavía no hay empresas.
@@ -17,6 +28,9 @@ es:
               reported_calls: Nº llamadas reportadas
               reported_complaints: Nº llamadas denunciadas
               title: Tabla de empresas
+            update:
+              invalid: Se ha producido un error al actualizar la empresa.
+              success: La empresa se ha actualizado correctamente.
         admin_log:
           company:
             consolidate: "%{user_name} ha consolidado la empresa %{resource_name}"

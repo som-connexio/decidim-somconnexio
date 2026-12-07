@@ -7,6 +7,17 @@ en:
       membrana_de_dades:
         admin:
           companies:
+            actions:
+              edit: Edit
+              title: Actions
+            edit:
+              title: Edit company
+              update: Update
+            form:
+              category: Category
+              dpo_email: DPO email
+              legal_name: Legal name
+              name: Company name
             index:
               dpo_email: DPO email
               empty: There are no companies yet.
@@ -16,6 +27,9 @@ en:
               reported_calls: Reported calls
               reported_complaints: Reported complaints
               title: Companies table
+            update:
+              invalid: There was a problem updating the company.
+              success: Company updated successfully.
         admin_log:
           company:
             consolidate: "%{user_name} consolidated the company %{resource_name}"

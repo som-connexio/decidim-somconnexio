@@ -10,7 +10,7 @@ module Decidim
         paths["lib/tasks"] = nil
 
         routes do
-          resources :companies, only: [:index]
+          resources :companies, only: [:index, :edit, :update]
 
           root to: "companies#index"
         end

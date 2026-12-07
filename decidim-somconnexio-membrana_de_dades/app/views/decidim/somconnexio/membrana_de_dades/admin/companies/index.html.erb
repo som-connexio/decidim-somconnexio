@@ -16,6 +16,7 @@
             <th><%= t(".reported_complaints") %></th>
             <th><%= t(".dpo_email") %></th>
             <th><%= t(".included_in_question") %></th>
+            <th><%= t("actions.title", scope: "decidim.somconnexio.membrana_de_dades.admin.companies") %></th>
           </tr>
         </thead>
         <tbody>
@@ -35,6 +36,9 @@
               </td>
               <td data-label="<%= t(".included_in_question") %>">
                 <%= humanize_boolean company.included_in_question? %>
+              </td>
+              <td class="table-list__actions" data-label="<%= t("actions.title", scope: "decidim.somconnexio.membrana_de_dades.admin.companies") %>">
+                <%= render partial: "decidim/somconnexio/membrana_de_dades/admin/companies/actions", locals: { company: company, view: :index } %>
               </td>
             </tr>
           <% end %>
