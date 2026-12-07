@@ -6,6 +6,7 @@ module Decidim
       module Admin
         class CompanyForm < Decidim::Form
           include Decidim::TranslatableAttributes
+          include CompanyNameUniqueness
 
           translatable_attribute :name, String
           attribute :dpo_email, String
@@ -23,26 +24,8 @@ module Decidim
 
           private
 
-          def name_uniqueness
-            return unless current_organization
-
-            base_query = Company.where(organization: current_organization)
-            base_query = base_query.where.not(id:) if persisted?
-
-            company_names = []
-
-            base_query.pluck(:name).each do |value|
-              company_names += value.except("machine_translations").values
-              company_names += value.fetch("machine_translations", {}).values
-            end
-
-            company_names = company_names.map { |company_name| Company.normalize_name(company_name) }.compact_blank
-
-            name.each do |locale, value|
-              next if value.is_a?(Hash)
-
-              errors.add("name_#{locale}", :taken) if company_names.include?(Company.normalize_name(value))
-            end
+          def name_uniqueness_excluded_ids
+            [id].compact
           end
         end
       end
