@@ -13,7 +13,7 @@ describe Decidim::Somconnexio::MembranaDeDades::Admin::Permissions do
   let(:action_subject) { :company }
   let(:permission_action) { Decidim::PermissionAction.new(scope:, action: action_name, subject: action_subject) }
 
-  [:read, :update, :consolidate].each do |action|
+  [:read, :update, :consolidate, :sync].each do |action|
     context "when an admin wants to #{action} companies" do
       let(:action_name) { action }
 

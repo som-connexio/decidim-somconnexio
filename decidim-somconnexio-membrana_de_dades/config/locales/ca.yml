@@ -27,10 +27,15 @@ ca:
               pending: Pendent
               reported_calls: Nº trucades reportades
               reported_complaints: Nº trucades denunciades
+              synchronize: Sincronitza empreses
               title: Taula d'empreses
             update:
               invalid: "S'ha produït un error en actualitzar l'empresa."
               success: "L'empresa s'ha actualitzat correctament."
+          companies_synchronizations:
+            create:
+              not_configured: "No s'ha configurat la pregunta d'empresa. Contacta amb l'equip tècnic."
+              success: "La sincronització s'ha iniciat. Les empreses noves apareixeran a la taula d'aquí a uns minuts."
         admin_log:
           company:
             consolidate: "%{user_name} ha consolidat l'empresa %{resource_name}"

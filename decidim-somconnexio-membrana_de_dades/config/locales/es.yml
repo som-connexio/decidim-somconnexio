@@ -27,10 +27,15 @@ es:
               pending: Pendiente
               reported_calls: Nº llamadas reportadas
               reported_complaints: Nº llamadas denunciadas
+              synchronize: Sincronizar empresas
               title: Tabla de empresas
             update:
               invalid: Se ha producido un error al actualizar la empresa.
               success: La empresa se ha actualizado correctamente.
+          companies_synchronizations:
+            create:
+              not_configured: "No se ha configurado la pregunta de empresa. Contacta con el equipo técnico."
+              success: "La sincronización se ha iniciado. Las empresas nuevas aparecerán en la tabla en unos minutos."
         admin_log:
           company:
             consolidate: "%{user_name} ha consolidado la empresa %{resource_name}"

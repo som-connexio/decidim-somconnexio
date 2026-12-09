@@ -28,6 +28,16 @@ Decidim::Somconnexio::MembranaDeDades.configure do |config|
 end
 ```
 
+# Synchronizing companies
+
+Admins can click "Synchronize companies" in the companies table to register, in a background job, a published company for each response option of the company question and a pending company for each new "Other" free text answer.
+
+The same job can be run from the console:
+
+```
+WITH_MEMBRANA_DE_DADES=1 bin/rails decidim_somconnexio_membrana_de_dades:sync_companies
+```
+
 # Running specs:
 
 From the main folder (one below this)

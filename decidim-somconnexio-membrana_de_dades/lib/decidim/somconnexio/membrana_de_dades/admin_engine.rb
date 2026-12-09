@@ -11,6 +11,7 @@ module Decidim
 
         routes do
           resources :companies, only: [:index, :edit, :update]
+          resource :companies_synchronization, only: [:create]
           resource :companies_consolidation, only: [:create]
 
           root to: "companies#index"

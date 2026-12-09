@@ -10,7 +10,7 @@ module Decidim
             return permission_action unless user&.admin?
             return permission_action unless permission_action.subject == :company
 
-            allow! if permission_action.action.in?([:read, :update, :consolidate])
+            allow! if permission_action.action.in?([:read, :update, :consolidate, :sync])
             permission_action
           end
         end

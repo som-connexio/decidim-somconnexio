@@ -26,10 +26,15 @@ en:
               pending: Pending
               reported_calls: Reported calls
               reported_complaints: Reported complaints
+              synchronize: Synchronize companies
               title: Companies table
             update:
               invalid: There was a problem updating the company.
               success: Company updated successfully.
+          companies_synchronizations:
+            create:
+              not_configured: "The company question is not configured. Please contact the technical team."
+              success: "The synchronization has started. New companies will appear in the table in a few minutes."
         admin_log:
           company:
             consolidate: "%{user_name} consolidated the company %{resource_name}"
