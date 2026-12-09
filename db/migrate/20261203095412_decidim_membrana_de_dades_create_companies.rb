@@ -10,7 +10,7 @@ class DecidimMembranaDeDadesCreateCompanies < ActiveRecord::Migration[8.1]
       t.references :decidim_forms_response_option,
                    foreign_key: { to_table: :decidim_forms_response_options },
                    index: { name: "index_membrana_de_dades_companies_on_response_option_id", unique: true }
-      t.json :name
+      t.string :name
       t.string :dpo_email
       t.string :legal_name
       t.string :category

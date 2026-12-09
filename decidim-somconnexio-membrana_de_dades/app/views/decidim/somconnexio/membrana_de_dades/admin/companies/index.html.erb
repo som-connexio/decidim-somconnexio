@@ -23,7 +23,7 @@
           <% companies.each do |company| %>
             <tr data-company-id="<%= company.id %>">
               <td data-label="<%= t(".name") %>">
-                <%= translated_attribute(company.name) %>
+                <%= company.name %>
               </td>
               <td data-label="<%= t(".reported_calls") %>">
                 <%= reported_calls_count.fetch(company.id, 0) %>

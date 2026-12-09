@@ -24,7 +24,7 @@ module Decidim::Somconnexio::MembranaDeDades
       expect(company).to be_published
       expect(company.organization).to eq(organization)
       expect(company.response_option).to eq(company_option)
-      expect(company.name).to eq(company_option.body)
+      expect(company.name).to eq("Verisure")
       expect(company.dpo_email).to be_nil
     end
 

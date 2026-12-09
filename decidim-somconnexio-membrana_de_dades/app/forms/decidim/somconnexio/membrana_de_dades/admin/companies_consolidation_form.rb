@@ -5,19 +5,18 @@ module Decidim
     module MembranaDeDades
       module Admin
         class CompaniesConsolidationForm < Decidim::Form
-          include Decidim::TranslatableAttributes
           include CompanyNameUniqueness
 
           mimic :companies_consolidation
 
           attribute :company_ids, [Integer]
           attribute :target_company_id, Integer
-          translatable_attribute :name, String
+          attribute :name, String
           attribute :dpo_email, String
 
           validates :companies, :company_question, presence: true
           validates :target_company, presence: true, unless: :new_company?
-          validates :name, translatable_presence: true, if: :new_company?
+          validates :name, presence: true, if: :new_company?
           validates :dpo_email, presence: true, "valid_email_2/email": true, if: :new_company?
           validate :all_companies_pending
           validate :name_uniqueness, if: :new_company?

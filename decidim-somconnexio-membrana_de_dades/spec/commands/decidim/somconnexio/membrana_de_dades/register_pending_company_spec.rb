@@ -37,7 +37,7 @@ module Decidim::Somconnexio::MembranaDeDades
         company = Company.last
         expect(company).to be_pending
         expect(company.organization).to eq(organization)
-        expect(company.name[organization.default_locale]).to eq("Verisure")
+        expect(company.name).to eq("Verisure")
         expect(company.aliases.pluck(:normalized_name)).to eq(["verisure"])
         expect(company.aliases.first.organization).to eq(organization)
       end

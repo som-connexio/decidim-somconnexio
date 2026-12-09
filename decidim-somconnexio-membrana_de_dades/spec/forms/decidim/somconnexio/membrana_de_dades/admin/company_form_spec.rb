@@ -8,7 +8,7 @@ module Decidim::Somconnexio::MembranaDeDades::Admin
 
     let(:organization) { create(:organization) }
     let(:company) { create(:company, :published, organization:) }
-    let(:name) { { "en" => "Verisure", "ca" => "Verisure", "es" => "Verisure" } }
+    let(:name) { "Verisure" }
     let(:dpo_email) { "dpo@verisure.example.org" }
     let(:attributes) do
       {
@@ -23,7 +23,7 @@ module Decidim::Somconnexio::MembranaDeDades::Admin
     it { is_expected.to be_valid }
 
     context "when the name is missing" do
-      let(:name) { { "en" => "", "ca" => "", "es" => "" } }
+      let(:name) { "" }
 
       it { is_expected.to be_invalid }
     end
@@ -55,20 +55,12 @@ module Decidim::Somconnexio::MembranaDeDades::Admin
     end
 
     context "when another company of the organization has the same name" do
-      before { create(:company, organization:, name: { "en" => "Other", "ca" => " VERISURE ", "es" => "Otra" }) }
+      before { create(:company, organization:, name: " VERISURE ") }
 
-      it "adds a taken error to every locale with that name" do
+      it "adds a taken error to the name" do
         expect(form).to be_invalid
-        expect(form.errors.added?(:name_en, :taken)).to be(true)
-        expect(form.errors.added?(:name_ca, :taken)).to be(true)
-        expect(form.errors.added?(:name_es, :taken)).to be(true)
+        expect(form.errors.added?(:name, :taken)).to be(true)
       end
-    end
-
-    context "when another company has the same name in its machine translations" do
-      before { create(:company, organization:, name: { "en" => "Other", "machine_translations" => { "es" => "Verisure" } }) }
-
-      it { is_expected.to be_invalid }
     end
 
     context "when a company of another organization has the same name" do

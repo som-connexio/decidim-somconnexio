@@ -10,7 +10,7 @@ module Decidim
           protected
 
           def run_after_hooks
-            resource.response_option&.update!(body: resource.name)
+            resource.response_option&.update!(body: resource.response_option_body)
           end
         end
       end

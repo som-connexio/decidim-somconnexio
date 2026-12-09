@@ -53,7 +53,7 @@ module Decidim
           ActiveRecord::Base.transaction(requires_new: true) do
             company = Company.create!(
               organization:,
-              name: { organization.default_locale => name },
+              name:,
               status: :pending
             )
             company.aliases.create!(organization:, normalized_name:)

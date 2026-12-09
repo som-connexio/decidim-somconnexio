@@ -34,7 +34,7 @@ module Decidim
           ActiveRecord::Base.transaction(requires_new: true) do
             company = Company.create!(
               organization:,
-              name: option.body,
+              name: option_name(option),
               status: :published,
               response_option: option
             )
@@ -46,6 +46,11 @@ module Decidim
         rescue ActiveRecord::RecordInvalid, ActiveRecord::RecordNotUnique => e
           Rails.logger.error("[MembranaDeDades] Published company for response option #{option.id} not registered: #{e.message}")
           nil
+        end
+
+        def option_name(option)
+          body = option.body.to_h
+          body[organization.default_locale.to_s].presence || body.values.grep(String).find(&:present?)
         end
 
         def available_alias_names(option)

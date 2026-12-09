@@ -5,8 +5,6 @@ module Decidim
     module MembranaDeDades
       module Admin
         class ConsolidateCompanies < Decidim::Command
-          include Decidim::TranslatableAttributes
-
           def initialize(form)
             @form = form
           end
@@ -53,13 +51,13 @@ module Decidim
           end
 
           def consolidated_names
-            @consolidated_names ||= companies.map { |company| translated_attribute(company.name) }
+            @consolidated_names ||= companies.map(&:name)
           end
 
           def ensure_response_option
             return if target.included_in_question?
 
-            response_option = form.company_question.response_options.create!(body: target.name, free_text: false)
+            response_option = form.company_question.response_options.create!(body: target.response_option_body, free_text: false)
             target.update!(response_option:)
           end
 
@@ -68,13 +66,10 @@ module Decidim
           end
 
           def add_target_aliases
-            names = target.name.except("machine_translations").values.grep(String)
-            normalized_names = names.map { |name| Company.normalize_name(name) }.compact_blank.uniq
-            taken_names = CompanyAlias.where(organization: form.current_organization, normalized_name: normalized_names).pluck(:normalized_name)
+            normalized_name = Company.normalize_name(target.name)
+            return if CompanyAlias.exists?(organization: form.current_organization, normalized_name:)
 
-            (normalized_names - taken_names).each do |normalized_name|
-              target.aliases.create!(organization: form.current_organization, normalized_name:)
-            end
+            target.aliases.create!(organization: form.current_organization, normalized_name:)
           end
         end
       end

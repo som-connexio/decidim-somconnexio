@@ -10,7 +10,7 @@ FactoryBot.define do
       skip_injection { false }
     end
     association :organization
-    name { generate_localized_word(:string, skip_injection:) }
+    sequence(:name) { |n| "#{Faker::Company.name} #{n}" }
     dpo_email { "dpo@example.com" }
 
     trait :pending do

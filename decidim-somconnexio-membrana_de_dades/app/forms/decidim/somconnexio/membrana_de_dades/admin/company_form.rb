@@ -5,15 +5,14 @@ module Decidim
     module MembranaDeDades
       module Admin
         class CompanyForm < Decidim::Form
-          include Decidim::TranslatableAttributes
           include CompanyNameUniqueness
 
-          translatable_attribute :name, String
+          attribute :name, String
           attribute :dpo_email, String
           attribute :legal_name, String
           attribute :category, String
 
-          validates :name, translatable_presence: true
+          validates :name, presence: true
           validates :dpo_email, "valid_email_2/email": true, allow_blank: true
           validates :dpo_email, presence: true, if: :published_company?
           validate :name_uniqueness

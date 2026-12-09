@@ -1753,7 +1753,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_100709) do
   create_table "decidim_somconnexio_membrana_de_dades_companies", force: :cascade do |t|
     t.bigint "decidim_organization_id", null: false
     t.bigint "decidim_forms_response_option_id"
-    t.json "name"
+    t.string "name"
     t.string "dpo_email"
     t.string "legal_name"
     t.string "category"

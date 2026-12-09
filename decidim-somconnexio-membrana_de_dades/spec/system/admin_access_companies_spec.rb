@@ -28,8 +28,8 @@ describe "AdminAccessCompanies" do
       let(:question) { create(:questionnaire_question, questionnaire:, question_type: :single_option) }
       let(:company_option) { create(:response_option, question:) }
       let(:other_option) { create(:response_option, :free_text_enabled, question:) }
-      let!(:published_company) { create(:company, :published, organization:, name: { "en" => "Verisure" }, response_option: company_option) }
-      let!(:pending_company) { create(:company, :pending, organization:, name: { "en" => "Bersiure" }, dpo_email: nil) }
+      let!(:published_company) { create(:company, :published, organization:, name: "Verisure", response_option: company_option) }
+      let!(:pending_company) { create(:company, :pending, organization:, name: "Bersiure", dpo_email: nil) }
 
       def respond(option:, custom_body: nil)
         response = create(:response, questionnaire:, question:)

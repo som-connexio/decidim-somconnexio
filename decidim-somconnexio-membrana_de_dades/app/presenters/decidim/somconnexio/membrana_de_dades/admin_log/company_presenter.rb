@@ -18,7 +18,7 @@ module Decidim
 
           def diff_fields_mapping
             {
-              name: :i18n,
+              name: :string,
               dpo_email: :string,
               legal_name: :string,
               category: :string,

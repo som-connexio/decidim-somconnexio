@@ -10,20 +10,13 @@ module Decidim
           private
 
           def name_uniqueness
-            return unless current_organization
+            return if current_organization.blank? || name.blank?
 
-            company_names = Company.where(organization: current_organization)
-                                   .where.not(id: name_uniqueness_excluded_ids)
-                                   .pluck(:name)
-                                   .flat_map { |value| value.except("machine_translations").values + value.fetch("machine_translations", {}).values }
-                                   .map { |company_name| Company.normalize_name(company_name) }
-                                   .compact_blank
+            taken = Company.where(organization: current_organization)
+                           .where.not(id: name_uniqueness_excluded_ids)
+                           .exists?(["#{Company.normalized_name_sql("name")} = ?", Company.normalize_name(name)])
 
-            name.each do |locale, value|
-              next if value.is_a?(Hash)
-
-              errors.add("name_#{locale}", :taken) if company_names.include?(Company.normalize_name(value))
-            end
+            errors.add(:name, :taken) if taken
           end
 
           def name_uniqueness_excluded_ids

@@ -4,13 +4,9 @@ module Decidim
   module Somconnexio
     module MembranaDeDades
       class Company < ApplicationRecord
-        include Decidim::TranslatableAttributes
-        include Decidim::TranslatableResource
         include Decidim::Traceable
 
         self.table_name = "decidim_somconnexio_membrana_de_dades_companies"
-
-        translatable_fields :name
 
         enum :status, { pending: "pending", published: "published" }, default: :pending, validate: true
 
@@ -48,6 +44,10 @@ module Decidim
 
         def included_in_question?
           decidim_forms_response_option_id.present?
+        end
+
+        def response_option_body
+          organization.available_locales.index_with { name }
         end
       end
     end

@@ -9,7 +9,7 @@ module Decidim::Somconnexio::MembranaDeDades::Admin
     let(:organization) { create(:organization) }
     let(:user) { create(:user, :admin, :confirmed, organization:) }
     let(:company) { create(:company, :published, organization:) }
-    let(:name) { { "en" => "Verisure", "ca" => "Verisure", "es" => "Verisure" } }
+    let(:name) { "Verisure" }
 
     let(:form) do
       double(
@@ -44,7 +44,7 @@ module Decidim::Somconnexio::MembranaDeDades::Admin
         subject.call
         company.reload
 
-        expect(company.name).to include(name)
+        expect(company.name).to eq(name)
         expect(company.dpo_email).to eq("dpo@verisure.example.org")
         expect(company.legal_name).to eq("Verisure Securitas SL")
         expect(company.category).to eq("Seguretat")
@@ -71,7 +71,7 @@ module Decidim::Somconnexio::MembranaDeDades::Admin
         it "updates the body of the response option" do
           subject.call
 
-          expect(response_option.reload.body).to include(name)
+          expect(response_option.reload.body).to eq(organization.available_locales.index_with { name })
         end
 
         context "when the response option cannot be updated" do
@@ -92,7 +92,7 @@ module Decidim::Somconnexio::MembranaDeDades::Admin
 
         it "updates the company" do
           expect { subject.call }.to broadcast(:ok, company)
-          expect(company.reload.name).to include(name)
+          expect(company.reload.name).to eq(name)
         end
       end
     end
