@@ -2,12 +2,18 @@
 <div class="card">
   <div class="item_show__header item_show__header--with-action-options">
     <h1 class="item_show__header-title">
-      <%= t(".title") %>
-      <% if allowed_to? :sync, :company %>
-        <div class="flex items-center gap-x-4">
-          <%= link_to t(".synchronize"), companies_synchronization_path, method: :post, class: "button button__sm button__transparent-secondary" %>
-        </div>
-      <% end %>
+      <div>
+        <%= t(".title") %>
+        <span id="js-selected-companies-count" class="component-counter" title="<%= t(".selected") %>"></span>
+      </div>
+      <div class="flex items-center gap-x-4">
+        <%= render partial: "bulk-actions" %>
+        <% if allowed_to? :sync, :company %>
+          <div class="flex items-center gap-x-4">
+            <%= link_to t(".synchronize"), companies_synchronization_path, method: :post, class: "button button__sm button__transparent-secondary" %>
+          </div>
+        <% end %>
+      </div>
     </h1>
   </div>
 
@@ -16,6 +22,11 @@
       <table class="table-list">
         <thead>
           <tr>
+            <th>
+              <% if companies.any?(&:pending?) %>
+                <%= check_box_tag "companies_bulk", "all", false, class: "js-check-all" %>
+              <% end %>
+            </th>
             <th><%= t(".name") %></th>
             <th><%= t(".reported_calls") %></th>
             <th><%= t(".reported_complaints") %></th>
@@ -27,6 +38,11 @@
         <tbody>
           <% companies.each do |company| %>
             <tr data-company-id="<%= company.id %>">
+              <td data-label="">
+                <% if company.pending? %>
+                  <%= check_box_tag "company_ids_s[]", company.id, false, class: "js-check-all-company js-company-list-check js-company-id-#{company.id}" %>
+                <% end %>
+              </td>
               <td data-label="<%= t(".name") %>">
                 <%= company.name %>
               </td>
@@ -54,4 +70,7 @@
     <p><%= t(".empty") %></p>
   <% end %>
 </div>
+
 <%= decidim_paginate companies %>
+
+<%= append_javascript_pack_tag "decidim_somconnexio_membrana_de_dades_admin" %>

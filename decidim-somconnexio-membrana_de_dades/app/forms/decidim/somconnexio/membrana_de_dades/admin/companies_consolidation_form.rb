@@ -36,9 +36,7 @@ module Decidim
           end
 
           def company_question
-            return if MembranaDeDades.company_question_id.blank?
-
-            @company_question ||= Decidim::Forms::Question.find_by(id: MembranaDeDades.company_question_id)
+            @company_question ||= CompanyQuestion.for(current_organization)
           end
 
           private

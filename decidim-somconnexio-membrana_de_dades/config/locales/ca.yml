@@ -16,22 +16,35 @@ ca:
               update: Actualitza
             form:
               category: Categoria
-              dpo_email: Correu DPD
+              dpo_email: Correu delegat de protecció de dades de l'empresa afectada
               legal_name: Raó social
               name: Nom empresa
             index:
-              dpo_email: Correu DPD
+              actions: Accions
+              consolidate: Consolida les empreses reportades
+              dpo_email: Correu delegat de protecció de dades de l'empresa afectada
               empty: Encara no hi ha empreses.
               included_in_question: Inclou la pregunta
               name: Nom empresa
               pending: Pendent
               reported_calls: Nº trucades reportades
               reported_complaints: Nº trucades denunciades
+              selected: seleccionades
               synchronize: Sincronitza empreses
               title: Taula d'empreses
             update:
               invalid: "S'ha produït un error en actualitzar l'empresa."
               success: "L'empresa s'ha actualitzat correctament."
+          companies_consolidations:
+            create:
+              invalid: "S'ha produït un error en consolidar les empreses seleccionades."
+              success: Les empreses s'han consolidat correctament.
+            form:
+              new_company: Nova empresa
+              target_company: Empresa de destinació
+            new:
+              consolidate_button: Consolida
+              title: Nova consolidació
           companies_synchronizations:
             create:
               not_configured: "No s'ha configurat la pregunta d'empresa. Contacta amb l'equip tècnic."

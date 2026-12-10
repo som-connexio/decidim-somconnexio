@@ -1,0 +1,7 @@
+<!-- replace "erb[silent]:contains('response.question.response_options.each_with_index')" -->
+
+<% response_options = response.question.response_options.to_a %>
+<% if response.question.id.to_s == Decidim::Somconnexio::MembranaDeDades.company_question_id.to_s %>
+  <% response_options = response_options.partition { |response_option| !response_option.free_text }.flatten %>
+<% end %>
+<% response_options.each_with_index do |response_option, idx| %>

@@ -1,0 +1,15 @@
+<% add_decidim_page_title(t(".title")) %>
+<div class="item_show__header">
+  <h1 class="item_show__header-title">
+    <%= t(".title") %>
+  </h1>
+</div>
+<%= display_flash_messages %>
+<div>
+  <%= decidim_form_for(@form, url: companies_consolidation_path, method: :post, remote: true, html: { id: "form-consolidate-companies", class: "form form-defaults new_companies_consolidation companies_consolidation_form_admin" }) do |f| %>
+    <%= render partial: "form", object: f %>
+    <div class="flex items-center gap-x-4">
+      <%= f.submit(t(".consolidate_button"), id: "js-submit-consolidate-companies", class: "button button__sm button__secondary small button--simple absolute top-0 right-0") %>
+    </div>
+  <% end %>
+</div>

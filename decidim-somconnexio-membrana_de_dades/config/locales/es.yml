@@ -20,6 +20,8 @@ es:
               legal_name: Razón social
               name: Nombre empresa
             index:
+              actions: Acciones
+              consolidate: Consolida las empresas reportadas
               dpo_email: Correo DPD
               empty: Todavía no hay empresas.
               included_in_question: Incluye la pregunta
@@ -27,11 +29,22 @@ es:
               pending: Pendiente
               reported_calls: Nº llamadas reportadas
               reported_complaints: Nº llamadas denunciadas
+              selected: seleccionadas
               synchronize: Sincronizar empresas
               title: Tabla de empresas
             update:
               invalid: Se ha producido un error al actualizar la empresa.
               success: La empresa se ha actualizado correctamente.
+          companies_consolidations:
+            create:
+              invalid: Se ha producido un error al consolidar las empresas seleccionadas.
+              success: Las empresas se han consolidado correctamente.
+            form:
+              new_company: Nueva empresa
+              target_company: Empresa de destino
+            new:
+              consolidate_button: Consolidar
+              title: Nueva consolidación
           companies_synchronizations:
             create:
               not_configured: "No se ha configurado la pregunta de empresa. Contacta con el equipo técnico."
