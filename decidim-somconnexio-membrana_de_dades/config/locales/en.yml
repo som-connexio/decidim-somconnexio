@@ -21,7 +21,7 @@ en:
             index:
               actions: Actions
               consolidate: Consolidate the reported companies
-              dpo_email: Data Protection Officer email of the affected company
+              dpo_email: DPO email
               empty: There are no companies yet.
               included_in_question: Included in the question
               name: Company name

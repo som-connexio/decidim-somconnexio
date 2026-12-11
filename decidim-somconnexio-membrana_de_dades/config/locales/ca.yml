@@ -22,7 +22,7 @@ ca:
             index:
               actions: Accions
               consolidate: Consolida les empreses reportades
-              dpo_email: Correu delegat de protecció de dades de l'empresa afectada
+              dpo_email: Correu DPD
               empty: Encara no hi ha empreses.
               included_in_question: Inclou la pregunta
               name: Nom empresa

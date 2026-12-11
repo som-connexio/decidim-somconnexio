@@ -15,9 +15,11 @@ describe "AdminSynchronizesCompanies" do
   end
 
   it "enqueues the synchronization job" do
-    expect { click_on "Synchronize companies" }.to have_enqueued_job(Decidim::Somconnexio::MembranaDeDades::SyncCompaniesJob).with(organization)
+    expect do
+      click_on "Synchronize companies"
+      expect(page).to have_content("The synchronization has started.")
+    end.to have_enqueued_job(Decidim::Somconnexio::MembranaDeDades::SyncCompaniesJob).with(organization)
 
-    expect(page).to have_content("The synchronization has started.")
     expect(page).to have_current_path(decidim_admin_membrana_de_dades.companies_path)
   end
 
@@ -25,9 +27,10 @@ describe "AdminSynchronizesCompanies" do
     let(:company_question_id) { nil }
 
     it "does not enqueue the job and warns the admin" do
-      expect { click_on "Synchronize companies" }.not_to have_enqueued_job(Decidim::Somconnexio::MembranaDeDades::SyncCompaniesJob)
-
-      expect(page).to have_content("The company question is not configured.")
+      expect do
+        click_on "Synchronize companies"
+        expect(page).to have_content("The company question is not configured.")
+      end.not_to have_enqueued_job(Decidim::Somconnexio::MembranaDeDades::SyncCompaniesJob)
     end
   end
 end
