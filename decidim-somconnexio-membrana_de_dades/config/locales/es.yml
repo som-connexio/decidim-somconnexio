@@ -1,0 +1,66 @@
+---
+es:
+  activemodel:
+    attributes:
+      somconnexio/membrana_de_dades/company:
+        decidim_somconnexio_membrana_de_dades_company_category_id: Categoría
+  decidim:
+    admin:
+      menu:
+        membrana_de_dades: Membrana de dades
+    somconnexio:
+      membrana_de_dades:
+        admin:
+          companies:
+            actions:
+              edit: Editar la empresa
+              title: Acciones
+            edit:
+              title: Editar la empresa
+              update: Actualizar
+            form:
+              add_category: "Añadir <strong>%{category}</strong>…"
+              category: Categoría
+              dpo_email: Correo DPD
+              legal_name: Razón social
+              name: Nombre empresa
+            index:
+              actions: Acciones
+              consolidate: Consolida las empresas reportadas
+              consolidated: Consolidada
+              consolidated_help: Una empresa consolidada aparece como opción en la pregunta del formulario.
+              dpo_email: Correo DPD
+              empty: Todavía no hay empresas.
+              name: Nombre empresa
+              pending: Pendiente
+              reported_calls: Nº llamadas reportadas
+              reported_complaints: Nº llamadas denunciadas
+              selected: seleccionadas
+              synchronize: Sincronizar empresas
+              title: Tabla de empresas
+            update:
+              invalid: Se ha producido un error al actualizar la empresa.
+              success: La empresa se ha actualizado correctamente.
+          companies_consolidations:
+            create:
+              invalid: Se ha producido un error al consolidar las empresas seleccionadas.
+              success: Las empresas se han consolidado correctamente.
+            form:
+              new_company: Nueva empresa
+              target_company: Empresa de destino
+            new:
+              consolidate_button: Consolidar
+              title: Nueva consolidación
+          companies_synchronizations:
+            create:
+              not_configured: "No se ha configurado la pregunta de empresa. Contacta con el equipo técnico."
+              success: "La sincronización se ha iniciado. Las empresas nuevas aparecerán en la tabla en unos minutos."
+        admin_log:
+          company:
+            consolidate: "%{user_name} ha consolidado la empresa %{resource_name}"
+            create: "%{user_name} ha creado la empresa %{resource_name}"
+            delete: "%{user_name} ha eliminado la empresa %{resource_name}"
+            update: "%{user_name} ha actualizado la empresa %{resource_name}"
+          value_types:
+            category_presenter:
+              not_found: "La categoría no se ha encontrado en la base de datos (ID: %{id})"

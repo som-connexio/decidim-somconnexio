@@ -1,0 +1,22 @@
+<div class="form__wrapper">
+  <div class="card pt-4">
+    <div class="card-section">
+      <div class="row column">
+        <%= form.text_field :name, label: t("decidim.somconnexio.membrana_de_dades.admin.companies.form.name") %>
+      </div>
+      <div class="row column">
+        <%= form.text_field :dpo_email, label: t("decidim.somconnexio.membrana_de_dades.admin.companies.form.dpo_email") %>
+      </div>
+      <div class="row column">
+        <%= form.text_area :legal_name, rows: 4, label: t("decidim.somconnexio.membrana_de_dades.admin.companies.form.legal_name") %>
+      </div>
+      <div class="row column">
+        <%= form.select :category,
+                        company_category_options(form.object.category),
+                        { include_blank: true, label: t("decidim.somconnexio.membrana_de_dades.admin.companies.form.category") },
+                        class: "js-company-category-select",
+                        data: { create_text: t("decidim.somconnexio.membrana_de_dades.admin.companies.form.add_category") } %>
+      </div>
+    </div>
+  </div>
+</div>

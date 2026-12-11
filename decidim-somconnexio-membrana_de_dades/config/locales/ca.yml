@@ -1,0 +1,66 @@
+---
+ca:
+  activemodel:
+    attributes:
+      somconnexio/membrana_de_dades/company:
+        decidim_somconnexio_membrana_de_dades_company_category_id: Categoria
+  decidim:
+    admin:
+      menu:
+        membrana_de_dades: Membrana de dades
+    somconnexio:
+      membrana_de_dades:
+        admin:
+          companies:
+            actions:
+              edit: "Edita l'empresa"
+              title: Accions
+            edit:
+              title: "Edita l'empresa"
+              update: Actualitza
+            form:
+              add_category: "Afegeix <strong>%{category}</strong>…"
+              category: Categoria
+              dpo_email: Correu delegat de protecció de dades de l'empresa afectada
+              legal_name: Raó social
+              name: Nom empresa
+            index:
+              actions: Accions
+              consolidate: Consolida les empreses reportades
+              consolidated: Consolidada
+              consolidated_help: Una empresa consolidada apareix com a opció a la pregunta del formulari.
+              dpo_email: Correu DPD
+              empty: Encara no hi ha empreses.
+              name: Nom empresa
+              pending: Pendent
+              reported_calls: Nº trucades reportades
+              reported_complaints: Nº trucades denunciades
+              selected: seleccionades
+              synchronize: Sincronitza empreses
+              title: Taula d'empreses
+            update:
+              invalid: "S'ha produït un error en actualitzar l'empresa."
+              success: "L'empresa s'ha actualitzat correctament."
+          companies_consolidations:
+            create:
+              invalid: "S'ha produït un error en consolidar les empreses seleccionades."
+              success: Les empreses s'han consolidat correctament.
+            form:
+              new_company: Nova empresa
+              target_company: Empresa de destinació
+            new:
+              consolidate_button: Consolida
+              title: Nova consolidació
+          companies_synchronizations:
+            create:
+              not_configured: "No s'ha configurat la pregunta d'empresa. Contacta amb l'equip tècnic."
+              success: "La sincronització s'ha iniciat. Les empreses noves apareixeran a la taula d'aquí a uns minuts."
+        admin_log:
+          company:
+            consolidate: "%{user_name} ha consolidat l'empresa %{resource_name}"
+            create: "%{user_name} ha creat l'empresa %{resource_name}"
+            delete: "%{user_name} ha eliminat l'empresa %{resource_name}"
+            update: "%{user_name} ha actualitzat l'empresa %{resource_name}"
+          value_types:
+            category_presenter:
+              not_found: "La categoria no s'ha trobat a la base de dades (ID: %{id})"
