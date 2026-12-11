@@ -45,7 +45,7 @@ module Decidim
             Decidim.traceability.perform_action!(:consolidate, target, form.current_user, consolidated_names:) do
               ensure_response_option
               move_aliases
-              add_target_aliases
+              target.add_name_alias! if form.new_company?
               companies.each { |company| company.reload.destroy! }
             end
           end
@@ -63,13 +63,6 @@ module Decidim
 
           def move_aliases
             companies.flat_map(&:aliases).each { |company_alias| company_alias.update!(company: target) }
-          end
-
-          def add_target_aliases
-            normalized_name = Company.normalize_name(target.name)
-            return if CompanyAlias.exists?(organization: form.current_organization, normalized_name:)
-
-            target.aliases.create!(organization: form.current_organization, normalized_name:)
           end
         end
       end

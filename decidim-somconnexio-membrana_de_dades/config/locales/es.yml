@@ -27,9 +27,10 @@ es:
             index:
               actions: Acciones
               consolidate: Consolida las empresas reportadas
+              consolidated: Consolidada
+              consolidated_help: Una empresa consolidada aparece como opción en la pregunta del formulario.
               dpo_email: Correo DPD
               empty: Todavía no hay empresas.
-              included_in_question: Incluye la pregunta
               name: Nombre empresa
               pending: Pendiente
               reported_calls: Nº llamadas reportadas

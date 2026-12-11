@@ -16,6 +16,9 @@
       </div>
     </h1>
   </div>
+  <div class="mb-4">
+    <p class="help-text"><%= t(".consolidated_help") %></p>
+  </div>
 
   <% if companies.any? %>
     <div class="table-stacked">
@@ -31,7 +34,7 @@
             <th><%= t(".reported_calls") %></th>
             <th><%= t(".reported_complaints") %></th>
             <th><%= t(".dpo_email") %></th>
-            <th><%= t(".included_in_question") %></th>
+            <th><%= t(".consolidated") %></th>
             <th><%= t("actions.title", scope: "decidim.somconnexio.membrana_de_dades.admin.companies") %></th>
           </tr>
         </thead>
@@ -55,7 +58,7 @@
               <td data-label="<%= t(".dpo_email") %>">
                 <%= company.dpo_email.presence || t(".pending") %>
               </td>
-              <td data-label="<%= t(".included_in_question") %>">
+              <td data-label="<%= t(".consolidated") %>">
                 <%= humanize_boolean company.included_in_question? %>
               </td>
               <td class="table-list__actions" data-label="<%= t("actions.title", scope: "decidim.somconnexio.membrana_de_dades.admin.companies") %>">

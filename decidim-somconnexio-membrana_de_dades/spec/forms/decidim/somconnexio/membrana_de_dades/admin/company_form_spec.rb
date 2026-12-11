@@ -4,7 +4,7 @@ require "rails_helper"
 
 module Decidim::Somconnexio::MembranaDeDades::Admin
   describe CompanyForm do
-    subject(:form) { described_class.from_params(attributes).with_context(current_organization: organization, company:) }
+    subject(:form) { described_class.from_params(attributes).with_context(current_organization: organization) }
 
     let(:organization) { create(:organization) }
     let(:company) { create(:company, :published, organization:) }
@@ -37,15 +37,7 @@ module Decidim::Somconnexio::MembranaDeDades::Admin
     context "when the DPO email is missing" do
       let(:dpo_email) { "" }
 
-      context "and the company is published" do
-        it { is_expected.to be_invalid }
-      end
-
-      context "and the company is pending" do
-        let(:company) { create(:company, :pending, organization:, dpo_email: nil) }
-
-        it { is_expected.to be_valid }
-      end
+      it { is_expected.to be_invalid }
     end
 
     context "when the name belongs to the company itself" do
@@ -65,6 +57,27 @@ module Decidim::Somconnexio::MembranaDeDades::Admin
 
     context "when a company of another organization has the same name" do
       before { create(:company, name:) }
+
+      it { is_expected.to be_valid }
+    end
+
+    context "when the name matches an alias of another company of the organization" do
+      before { create(:company_alias, company: create(:company, organization:), normalized_name: "verisure") }
+
+      it "adds a taken error to the name" do
+        expect(form).to be_invalid
+        expect(form.errors.added?(:name, :taken)).to be(true)
+      end
+    end
+
+    context "when the name matches an alias of the company itself" do
+      before { create(:company_alias, company:, normalized_name: "verisure") }
+
+      it { is_expected.to be_valid }
+    end
+
+    context "when the name matches an alias of a company of another organization" do
+      before { create(:company_alias, normalized_name: "verisure") }
 
       it { is_expected.to be_valid }
     end

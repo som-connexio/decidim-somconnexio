@@ -51,15 +51,31 @@ describe "AdminAccessCompanies" do
           expect(page).to have_css("td[data-label='Reported calls']", text: "2")
           expect(page).to have_css("td[data-label='Reported complaints']", text: "0")
           expect(page).to have_css("td[data-label='DPO email']", text: "dpo@example.com")
-          expect(page).to have_css("td[data-label='Included in the question']", text: "Yes")
+          expect(page).to have_css("td[data-label='Consolidated']", text: "Yes")
         end
 
         within "tr[data-company-id='#{pending_company.id}']" do
           expect(page).to have_css("td[data-label='Company name']", text: "Bersiure")
           expect(page).to have_css("td[data-label='Reported calls']", text: "1")
           expect(page).to have_css("td[data-label='DPO email']", text: "Pending")
-          expect(page).to have_css("td[data-label='Included in the question']", text: "No")
+          expect(page).to have_css("td[data-label='Consolidated']", text: "No")
         end
+      end
+
+      it "only allows editing the published companies" do
+        within "tr[data-company-id='#{published_company.id}']" do
+          expect(page).to have_link("Edit", href: decidim_admin_membrana_de_dades.edit_company_path(published_company), visible: :all)
+        end
+
+        within "tr[data-company-id='#{pending_company.id}']" do
+          expect(page).to have_no_link("Edit", visible: :all)
+        end
+      end
+
+      it "does not allow access to the edit page of a pending company" do
+        visit decidim_admin_membrana_de_dades.edit_company_path(pending_company)
+
+        expect(page).to have_content("You are not authorized to perform this action")
       end
 
       it "lists the pending companies first" do

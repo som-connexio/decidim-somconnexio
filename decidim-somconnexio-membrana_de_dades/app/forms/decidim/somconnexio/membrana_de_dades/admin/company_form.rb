@@ -13,16 +13,11 @@ module Decidim
           attribute :category, String
 
           validates :name, presence: true
-          validates :dpo_email, "valid_email_2/email": true, allow_blank: true
-          validates :dpo_email, presence: true, if: :published_company?
+          validates :dpo_email, presence: true, "valid_email_2/email": true
           validate :name_uniqueness
 
           def map_model(model)
             self.category = model.category&.name
-          end
-
-          def published_company?
-            context&.company&.published?
           end
 
           private

@@ -14,12 +14,12 @@ module Decidim
 
           def edit
             enforce_permission_to(:update, :company, company:)
-            @form = form(CompanyForm).from_model(company, company:)
+            @form = form(CompanyForm).from_model(company)
           end
 
           def update
             enforce_permission_to(:update, :company, company:)
-            @form = form(CompanyForm).from_params(params, company:)
+            @form = form(CompanyForm).from_params(params)
 
             UpdateCompany.call(@form, company) do
               on(:ok) do

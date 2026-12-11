@@ -2350,7 +2350,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_100709) do
   add_foreign_key "decidim_scopes", "decidim_organizations"
   add_foreign_key "decidim_scopes", "decidim_scope_types", column: "scope_type_id"
   add_foreign_key "decidim_scopes", "decidim_scopes", column: "parent_id"
-  add_foreign_key "decidim_somconnexio_membrana_de_dades_companies", "decidim_forms_response_options"
+  add_foreign_key "decidim_somconnexio_membrana_de_dades_companies", "decidim_forms_response_options", on_delete: :nullify
   add_foreign_key "decidim_somconnexio_membrana_de_dades_companies", "decidim_organizations"
   add_foreign_key "decidim_somconnexio_membrana_de_dades_companies", "decidim_somconnexio_membrana_de_dades_company_categories"
   add_foreign_key "decidim_somconnexio_membrana_de_dades_company_aliases", "decidim_organizations"

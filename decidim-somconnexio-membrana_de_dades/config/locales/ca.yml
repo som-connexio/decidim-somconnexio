@@ -27,9 +27,10 @@ ca:
             index:
               actions: Accions
               consolidate: Consolida les empreses reportades
+              consolidated: Consolidada
+              consolidated_help: Una empresa consolidada apareix com a opció a la pregunta del formulari.
               dpo_email: Correu DPD
               empty: Encara no hi ha empreses.
-              included_in_question: Inclou la pregunta
               name: Nom empresa
               pending: Pendent
               reported_calls: Nº trucades reportades

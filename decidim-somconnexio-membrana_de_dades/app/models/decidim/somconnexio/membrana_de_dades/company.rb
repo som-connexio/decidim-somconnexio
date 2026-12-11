@@ -57,6 +57,13 @@ module Decidim
           organization.available_locales.index_with { name }
         end
 
+        def add_name_alias!
+          normalized_name = self.class.normalize_name(name)
+          return if aliases.exists?(normalized_name:)
+
+          aliases.create!(organization:, normalized_name:)
+        end
+
         private
 
         def category_organization_matches

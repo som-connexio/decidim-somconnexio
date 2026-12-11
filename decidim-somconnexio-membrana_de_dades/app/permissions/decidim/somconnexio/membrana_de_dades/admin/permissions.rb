@@ -10,8 +10,15 @@ module Decidim
             return permission_action unless user&.admin?
             return permission_action unless permission_action.subject == :company
 
-            allow! if permission_action.action.in?([:read, :update, :consolidate, :sync])
+            allow! if permission_action.action.in?([:read, :consolidate, :sync])
+            allow! if permission_action.action == :update && company&.published?
             permission_action
+          end
+
+          private
+
+          def company
+            @company ||= context.fetch(:company, nil)
           end
         end
       end

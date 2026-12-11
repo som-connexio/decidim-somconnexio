@@ -13,6 +13,7 @@ module Decidim
 
           def run_after_hooks
             resource.response_option&.update!(body: resource.response_option_body)
+            resource.add_name_alias!
           end
 
           private

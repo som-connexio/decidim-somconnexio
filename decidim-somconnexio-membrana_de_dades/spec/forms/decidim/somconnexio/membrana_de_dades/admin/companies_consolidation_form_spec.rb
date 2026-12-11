@@ -82,6 +82,21 @@ module Decidim::Somconnexio::MembranaDeDades::Admin
 
         it { is_expected.to be_valid }
       end
+
+      context "when the name matches an alias of another company of the organization" do
+        before { create(:company_alias, company: create(:company, :published, organization:), normalized_name: "verisure") }
+
+        it "adds a taken error to the name" do
+          expect(form).to be_invalid
+          expect(form.errors.added?(:name, :taken)).to be(true)
+        end
+      end
+
+      context "when the name matches an alias of one of the selected companies" do
+        before { create(:company_alias, company: other_pending_company, normalized_name: "verisure") }
+
+        it { is_expected.to be_valid }
+      end
     end
 
     context "when consolidating into an existing company" do

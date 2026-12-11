@@ -51,6 +51,35 @@ module Decidim::Somconnexio::MembranaDeDades::Admin
         expect(company.category.name).to eq("Seguretat")
       end
 
+      context "when the company is renamed" do
+        let!(:previous_alias) { create(:company_alias, company:, normalized_name: "veritas") }
+
+        it "adds an alias for the new name and keeps the previous ones" do
+          subject.call
+
+          expect(company.reload.aliases.pluck(:normalized_name)).to contain_exactly("veritas", "verisure")
+        end
+      end
+
+      context "when the normalized name does not change" do
+        let(:company) { create(:company, :published, organization:, name: "verisure") }
+
+        before { create(:company_alias, company:, normalized_name: "verisure") }
+
+        it "does not add any alias" do
+          expect { subject.call }.not_to change(Decidim::Somconnexio::MembranaDeDades::CompanyAlias, :count)
+        end
+      end
+
+      context "when the alias cannot be created" do
+        before { create(:company_alias, company: create(:company, organization:), normalized_name: "verisure") }
+
+        it "broadcasts invalid and does not update the company" do
+          expect { subject.call }.to broadcast(:invalid)
+          expect(company.reload.name).not_to eq(name)
+        end
+      end
+
       it "creates the category in the organization" do
         expect { subject.call }.to change(Decidim::Somconnexio::MembranaDeDades::CompanyCategory.where(organization:), :count).by(1)
       end
@@ -120,15 +149,6 @@ module Decidim::Somconnexio::MembranaDeDades::Admin
             expect { subject.call }.to broadcast(:invalid)
             expect(company.reload.dpo_email).not_to eq("dpo@verisure.example.org")
           end
-        end
-      end
-
-      context "when the company has no response option" do
-        let(:company) { create(:company, :pending, organization:) }
-
-        it "updates the company" do
-          expect { subject.call }.to broadcast(:ok, company)
-          expect(company.reload.name).to eq(name)
         end
       end
     end

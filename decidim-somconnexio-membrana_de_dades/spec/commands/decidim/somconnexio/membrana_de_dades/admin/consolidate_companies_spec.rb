@@ -108,6 +108,7 @@ module Decidim::Somconnexio::MembranaDeDades::Admin
 
     context "when consolidating into an existing company" do
       let!(:target) { create(:company, :published, organization:, name: "Verisure SA") }
+      let!(:target_alias) { create(:company_alias, company: target, normalized_name: "verisure sa") }
       let(:target_company_id) { target.id }
       let(:name) { "" }
       let(:dpo_email) { "" }
@@ -124,6 +125,15 @@ module Decidim::Somconnexio::MembranaDeDades::Admin
         command.call
 
         expect(target.aliases.pluck(:normalized_name)).to contain_exactly("verisure", "bersiure", "verisure sa")
+      end
+
+      context "when the alias of the target name belongs to another company" do
+        let!(:target_alias) { create(:company_alias, company: create(:company, :published, organization:), normalized_name: "verisure sa") }
+
+        it "consolidates without adding the alias to the target company" do
+          expect { command.call }.to broadcast(:ok, target)
+          expect(target.aliases.pluck(:normalized_name)).to contain_exactly("verisure", "bersiure")
+        end
       end
 
       it "creates the response option of the target company" do

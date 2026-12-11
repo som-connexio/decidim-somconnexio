@@ -24,10 +24,9 @@ describe "MembranaDeDadesModule" do
     end
 
     it "can be configured" do
-      Decidim::Somconnexio::MembranaDeDades.configure { |config| config.company_question_id = 42 }
+      Decidim::Somconnexio::MembranaDeDades.company_question_id = 42
 
       expect(Decidim::Somconnexio::MembranaDeDades.company_question_id).to eq(42)
-      expect(Decidim::Somconnexio::MembranaDeDades.config[:company_question_id]).to eq(42)
     end
   end
 end

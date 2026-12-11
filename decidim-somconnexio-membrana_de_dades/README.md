@@ -2,12 +2,6 @@
 
 Custom module Membrana de Dades for Som Connexio.
 
-Run with:
-
-```ruby
-WITH_MEMBRANA_DE_DADES=1 bin/rails s
-```
-
 # Configuration
 
 | Environment variable | Description | Default |
@@ -17,15 +11,13 @@ WITH_MEMBRANA_DE_DADES=1 bin/rails s
 Example:
 
 ```
-WITH_MEMBRANA_DE_DADES=1 MEMBRANA_DE_DADES_COMPANY_QUESTION_ID=123 bin/rails s
+MEMBRANA_DE_DADES_COMPANY_QUESTION_ID=123 bin/rails s
 ```
 
 It can also be set from an initializer:
 
 ```ruby
-Decidim::Somconnexio::MembranaDeDades.configure do |config|
-  config.company_question_id = 123
-end
+Decidim::Somconnexio::MembranaDeDades.company_question_id = 123
 ```
 
 # Synchronizing companies
@@ -35,7 +27,7 @@ Admins can click "Synchronize companies" in the companies table to register, in 
 The same job can be run from the console:
 
 ```
-WITH_MEMBRANA_DE_DADES=1 bin/rails decidim_somconnexio_membrana_de_dades:sync_companies
+bin/rails decidim_somconnexio_membrana_de_dades:sync_companies
 ```
 
 # Running specs:
@@ -43,5 +35,5 @@ WITH_MEMBRANA_DE_DADES=1 bin/rails decidim_somconnexio_membrana_de_dades:sync_co
 From the main folder (one below this)
 
 ```
-WITH_MEMBRANA_DE_DADES=1 bundle exec rspec decidim-somconnexio-membrana_de_dades
+bundle exec rspec decidim-somconnexio-membrana_de_dades
 ```
