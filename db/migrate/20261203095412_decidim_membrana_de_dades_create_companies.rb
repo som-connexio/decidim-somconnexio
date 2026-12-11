@@ -13,7 +13,9 @@ class DecidimMembranaDeDadesCreateCompanies < ActiveRecord::Migration[8.1]
       t.string :name
       t.string :dpo_email
       t.string :legal_name
-      t.string :category
+      t.references :decidim_somconnexio_membrana_de_dades_company_category,
+                   foreign_key: { to_table: :decidim_somconnexio_membrana_de_dades_company_categories },
+                   index: { name: "index_membrana_de_dades_companies_on_category_id" }
       t.string :status
 
       t.timestamps

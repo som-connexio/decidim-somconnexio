@@ -14,5 +14,5 @@ Gem::Specification.new do |s|
   s.summary = "Decidim Somconnexio Membrana De Dades extension"
   s.description = ""
 
-  s.files = Dir["{app,config,lib}/**/*", "LICENSE-AGPLv3.txt", "Rakefile", "README.md"]
+  s.files = Dir["{app,config,db,lib}/**/*", "LICENSE-AGPLv3.txt", "Rakefile", "README.md"]
 end

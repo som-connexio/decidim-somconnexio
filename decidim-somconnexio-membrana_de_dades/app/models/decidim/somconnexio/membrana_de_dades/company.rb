@@ -19,6 +19,12 @@ module Decidim
                    foreign_key: :decidim_forms_response_option_id,
                    optional: true
 
+        belongs_to :category,
+                   class_name: "Decidim::Somconnexio::MembranaDeDades::CompanyCategory",
+                   foreign_key: :decidim_somconnexio_membrana_de_dades_company_category_id,
+                   inverse_of: :companies,
+                   optional: true
+
         has_many :aliases,
                  class_name: "Decidim::Somconnexio::MembranaDeDades::CompanyAlias",
                  foreign_key: :decidim_somconnexio_membrana_de_dades_company_id,
@@ -27,6 +33,7 @@ module Decidim
         validates :name, presence: true
         validates :dpo_email, "valid_email_2/email": true, allow_blank: true
         validates :decidim_forms_response_option_id, uniqueness: true, allow_nil: true
+        validate :category_organization_matches
 
         scope :ordered, -> { order(:created_at) }
 
@@ -48,6 +55,14 @@ module Decidim
 
         def response_option_body
           organization.available_locales.index_with { name }
+        end
+
+        private
+
+        def category_organization_matches
+          return if category.blank? || category.organization == organization
+
+          errors.add(:category, :invalid)
         end
       end
     end

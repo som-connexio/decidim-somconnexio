@@ -21,6 +21,10 @@ module Decidim
       config_accessor :company_question_id do
         ENV["MEMBRANA_DE_DADES_COMPANY_QUESTION_ID"].presence&.to_i
       end
+
+      config_accessor :default_company_categories do
+        %w(Telecos Seguros)
+      end
     end
   end
 end

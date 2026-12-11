@@ -14,6 +14,7 @@ en:
               title: Edit company
               update: Update
             form:
+              add_category: "Add <strong>%{category}</strong>…"
               category: Category
               dpo_email: Data Protection Officer email of the affected company
               legal_name: Legal name
@@ -54,3 +55,6 @@ en:
             create: "%{user_name} created the company %{resource_name}"
             delete: "%{user_name} deleted the company %{resource_name}"
             update: "%{user_name} updated the company %{resource_name}"
+          value_types:
+            category_presenter:
+              not_found: "The category was not found on the database (ID: %{id})"

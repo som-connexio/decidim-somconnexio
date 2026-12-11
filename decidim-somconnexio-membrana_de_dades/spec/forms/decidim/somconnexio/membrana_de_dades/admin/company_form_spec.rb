@@ -68,5 +68,23 @@ module Decidim::Somconnexio::MembranaDeDades::Admin
 
       it { is_expected.to be_valid }
     end
+
+    describe ".from_model" do
+      subject(:form) { described_class.from_model(company) }
+
+      let(:company) { create(:company, organization:, category: create(:company_category, organization:, name: "Telecos")) }
+
+      it "maps the category name" do
+        expect(form.category).to eq("Telecos")
+      end
+
+      context "when the company has no category" do
+        let(:company) { create(:company, organization:) }
+
+        it "maps a blank category" do
+          expect(form.category).to be_nil
+        end
+      end
+    end
   end
 end

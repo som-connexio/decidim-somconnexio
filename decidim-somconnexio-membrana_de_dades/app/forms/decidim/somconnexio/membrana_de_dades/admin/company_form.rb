@@ -17,6 +17,10 @@ module Decidim
           validates :dpo_email, presence: true, if: :published_company?
           validate :name_uniqueness
 
+          def map_model(model)
+            self.category = model.category&.name
+          end
+
           def published_company?
             context&.company&.published?
           end

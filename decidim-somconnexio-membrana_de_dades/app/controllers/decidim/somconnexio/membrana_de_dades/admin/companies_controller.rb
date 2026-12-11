@@ -7,7 +7,7 @@ module Decidim
         class CompaniesController < ApplicationController
           include Decidim::Paginable
 
-          helper_method :companies, :company, :reported_calls_count
+          helper_method :companies, :company, :reported_calls_count, :company_category_options
           before_action(only: :index) { enforce_permission_to :read, :company }
 
           def index; end
@@ -50,6 +50,12 @@ module Decidim
 
           def company
             @company ||= organization_companies.find(params[:id])
+          end
+
+          def company_category_options(selected_name)
+            names = CompanyCategory.where(organization: current_organization).ordered.pluck(:name)
+            names |= [selected_name] if selected_name.present?
+            names
           end
 
           def reported_calls_count

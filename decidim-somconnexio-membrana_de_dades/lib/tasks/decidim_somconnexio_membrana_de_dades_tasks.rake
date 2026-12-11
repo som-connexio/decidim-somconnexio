@@ -15,4 +15,13 @@ namespace :decidim_somconnexio_membrana_de_dades do
       puts "Organization #{organization.id}: created #{result[:ok].size} companies."
     end
   end
+
+  desc "Register the default company categories in every organization"
+  task register_default_company_categories: :environment do
+    Decidim::Organization.find_each do |organization|
+      Decidim::Somconnexio::MembranaDeDades::RegisterDefaultCompanyCategories.call(organization) do
+        on(:ok) { |categories| puts "Organization #{organization.id}: created #{categories.size} company categories." }
+      end
+    end
+  end
 end

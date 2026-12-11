@@ -10,6 +10,7 @@ module Decidim::Somconnexio::MembranaDeDades::Admin
     let(:user) { create(:user, :admin, :confirmed, organization:) }
     let(:company) { create(:company, :published, organization:) }
     let(:name) { "Verisure" }
+    let(:category) { " Seguretat " }
 
     let(:form) do
       double(
@@ -18,7 +19,7 @@ module Decidim::Somconnexio::MembranaDeDades::Admin
         name:,
         dpo_email: "dpo@verisure.example.org",
         legal_name: "Verisure Securitas SL",
-        category: "Seguretat"
+        category:
       )
     end
     let(:invalid) { false }
@@ -47,13 +48,48 @@ module Decidim::Somconnexio::MembranaDeDades::Admin
         expect(company.name).to eq(name)
         expect(company.dpo_email).to eq("dpo@verisure.example.org")
         expect(company.legal_name).to eq("Verisure Securitas SL")
-        expect(company.category).to eq("Seguretat")
+        expect(company.category.name).to eq("Seguretat")
+      end
+
+      it "creates the category in the organization" do
+        expect { subject.call }.to change(Decidim::Somconnexio::MembranaDeDades::CompanyCategory.where(organization:), :count).by(1)
+      end
+
+      context "when the category already exists with another case" do
+        let!(:existing_category) { create(:company_category, organization:, name: "seguretat") }
+
+        it "assigns the existing category" do
+          expect { subject.call }.not_to change(Decidim::Somconnexio::MembranaDeDades::CompanyCategory, :count)
+          expect(company.reload.category).to eq(existing_category)
+        end
+      end
+
+      context "when the category exists in another organization" do
+        let!(:other_category) { create(:company_category, name: "Seguretat") }
+
+        it "creates a new category in the organization" do
+          subject.call
+
+          expect(company.reload.category).not_to eq(other_category)
+          expect(company.category.organization).to eq(organization)
+        end
+      end
+
+      context "when the category is blank" do
+        let(:company) { create(:company, :published, organization:, category: create(:company_category, organization:)) }
+        let(:category) { "" }
+
+        it "removes the category from the company" do
+          subject.call
+
+          expect(company.reload.category).to be_nil
+        end
       end
 
       it "traces the action", versioning: true do
         expect(Decidim.traceability)
           .to receive(:update!)
-          .with(company, user, hash_including(:name, :dpo_email, :legal_name, :category))
+          .with(company, user, hash_including(:name, :dpo_email, :legal_name, category: kind_of(Decidim::Somconnexio::MembranaDeDades::CompanyCategory)))
           .and_call_original
 
         expect { subject.call }.to change(Decidim::ActionLog, :count)

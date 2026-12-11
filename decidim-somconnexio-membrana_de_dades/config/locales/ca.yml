@@ -1,5 +1,9 @@
 ---
 ca:
+  activemodel:
+    attributes:
+      somconnexio/membrana_de_dades/company:
+        decidim_somconnexio_membrana_de_dades_company_category_id: Categoria
   decidim:
     admin:
       menu:
@@ -15,6 +19,7 @@ ca:
               title: "Edita l'empresa"
               update: Actualitza
             form:
+              add_category: "Afegeix <strong>%{category}</strong>…"
               category: Categoria
               dpo_email: Correu delegat de protecció de dades de l'empresa afectada
               legal_name: Raó social
@@ -55,3 +60,6 @@ ca:
             create: "%{user_name} ha creat l'empresa %{resource_name}"
             delete: "%{user_name} ha eliminat l'empresa %{resource_name}"
             update: "%{user_name} ha actualitzat l'empresa %{resource_name}"
+          value_types:
+            category_presenter:
+              not_found: "La categoria no s'ha trobat a la base de dades (ID: %{id})"

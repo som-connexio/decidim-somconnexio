@@ -1,5 +1,9 @@
 ---
 es:
+  activemodel:
+    attributes:
+      somconnexio/membrana_de_dades/company:
+        decidim_somconnexio_membrana_de_dades_company_category_id: Categoría
   decidim:
     admin:
       menu:
@@ -15,6 +19,7 @@ es:
               title: Editar la empresa
               update: Actualizar
             form:
+              add_category: "Añadir <strong>%{category}</strong>…"
               category: Categoría
               dpo_email: Correo DPD
               legal_name: Razón social
@@ -55,3 +60,6 @@ es:
             create: "%{user_name} ha creado la empresa %{resource_name}"
             delete: "%{user_name} ha eliminado la empresa %{resource_name}"
             update: "%{user_name} ha actualizado la empresa %{resource_name}"
+          value_types:
+            category_presenter:
+              not_found: "La categoría no se ha encontrado en la base de datos (ID: %{id})"

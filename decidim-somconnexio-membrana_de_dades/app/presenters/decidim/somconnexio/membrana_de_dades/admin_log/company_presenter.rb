@@ -21,7 +21,7 @@ module Decidim
               name: :string,
               dpo_email: :string,
               legal_name: :string,
-              category: :string,
+              decidim_somconnexio_membrana_de_dades_company_category_id: "Decidim::Somconnexio::MembranaDeDades::AdminLog::ValueTypes::CategoryPresenter",
               status: :string
             }
           end

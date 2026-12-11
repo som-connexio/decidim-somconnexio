@@ -22,6 +22,11 @@ FactoryBot.define do
     end
   end
 
+  factory :company_category, class: "Decidim::Somconnexio::MembranaDeDades::CompanyCategory" do
+    association :organization
+    sequence(:name) { |n| "#{Faker::Commerce.department} #{n}" }
+  end
+
   factory :company_alias, class: "Decidim::Somconnexio::MembranaDeDades::CompanyAlias" do
     transient do
       skip_injection { false }
