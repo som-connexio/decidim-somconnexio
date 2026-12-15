@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_01_110914) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_03_100709) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "ltree"
   enable_extension "pg_catalog.plpgsql"
@@ -1750,6 +1750,39 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_110914) do
     t.index ["target_type", "target_id"], name: "index_decidim_short_links_on_target"
   end
 
+  create_table "decidim_somconnexio_membrana_de_dades_companies", force: :cascade do |t|
+    t.bigint "decidim_organization_id", null: false
+    t.bigint "decidim_forms_response_option_id"
+    t.string "name"
+    t.string "dpo_email"
+    t.string "legal_name"
+    t.bigint "decidim_somconnexio_membrana_de_dades_company_category_id"
+    t.string "status"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["decidim_forms_response_option_id"], name: "index_membrana_de_dades_companies_on_response_option_id", unique: true
+    t.index ["decidim_organization_id"], name: "index_membrana_de_dades_companies_on_organization_id"
+    t.index ["decidim_somconnexio_membrana_de_dades_company_category_id"], name: "index_membrana_de_dades_companies_on_category_id"
+  end
+
+  create_table "decidim_somconnexio_membrana_de_dades_company_aliases", force: :cascade do |t|
+    t.bigint "decidim_organization_id", null: false
+    t.bigint "decidim_somconnexio_membrana_de_dades_company_id", null: false
+    t.string "normalized_name", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["decidim_organization_id", "normalized_name"], name: "index_membrana_de_dades_company_aliases_on_org_and_name", unique: true
+    t.index ["decidim_somconnexio_membrana_de_dades_company_id"], name: "index_membrana_de_dades_company_aliases_on_company_id"
+  end
+
+  create_table "decidim_somconnexio_membrana_de_dades_company_categories", force: :cascade do |t|
+    t.bigint "decidim_organization_id", null: false
+    t.string "name", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["decidim_organization_id", "name"], name: "index_membrana_de_dades_company_categories_on_org_and_name", unique: true
+  end
+
   create_table "decidim_sortitions_sortitions", force: :cascade do |t|
     t.bigint "decidim_component_id"
     t.integer "decidim_proposals_component_id"
@@ -2317,6 +2350,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_110914) do
   add_foreign_key "decidim_scopes", "decidim_organizations"
   add_foreign_key "decidim_scopes", "decidim_scope_types", column: "scope_type_id"
   add_foreign_key "decidim_scopes", "decidim_scopes", column: "parent_id"
+  add_foreign_key "decidim_somconnexio_membrana_de_dades_companies", "decidim_forms_response_options", on_delete: :nullify
+  add_foreign_key "decidim_somconnexio_membrana_de_dades_companies", "decidim_organizations"
+  add_foreign_key "decidim_somconnexio_membrana_de_dades_companies", "decidim_somconnexio_membrana_de_dades_company_categories"
+  add_foreign_key "decidim_somconnexio_membrana_de_dades_company_aliases", "decidim_organizations"
+  add_foreign_key "decidim_somconnexio_membrana_de_dades_company_aliases", "decidim_somconnexio_membrana_de_dades_companies"
+  add_foreign_key "decidim_somconnexio_membrana_de_dades_company_categories", "decidim_organizations"
   add_foreign_key "decidim_static_pages", "decidim_organizations"
   add_foreign_key "decidim_taxonomy_filter_items", "decidim_taxonomies", column: "taxonomy_item_id"
   add_foreign_key "decidim_taxonomy_filters", "decidim_taxonomies", column: "root_taxonomy_id"
