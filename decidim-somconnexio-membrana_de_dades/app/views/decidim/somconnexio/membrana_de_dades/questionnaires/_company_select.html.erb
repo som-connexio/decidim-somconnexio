@@ -1,0 +1,16 @@
+<% selected_option_id = choice&.response_option_id %>
+<% options = response_options.reject(&:free_text).map { |response_option| [translated_attribute(response_option.body), response_option.id] } %>
+
+<%= content_tag :select,
+                tag.option("", value: "") + options_for_select(options, selected_option_id),
+                id: "#{field_id}_company_select",
+                class: "js-company-select",
+                hidden: true,
+                aria: { label: translated_attribute(question.body) },
+                data: {
+                  placeholder: t("decidim.somconnexio.membrana_de_dades.questionnaires.company_select.placeholder"),
+                  create_text: t("decidim.somconnexio.membrana_de_dades.questionnaires.company_select.create"),
+                  maxlength:
+                } %>
+
+<%= append_javascript_pack_tag "decidim_somconnexio_membrana_de_dades" %>
