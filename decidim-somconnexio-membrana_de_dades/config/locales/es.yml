@@ -64,3 +64,7 @@ es:
           value_types:
             category_presenter:
               not_found: "La categoría no se ha encontrado en la base de datos (ID: %{id})"
+        questionnaires:
+          company_select:
+            create: "Añadir «%{company}»"
+            placeholder: Busca o escribe la empresa

@@ -59,3 +59,7 @@ en:
           value_types:
             category_presenter:
               not_found: "The category was not found on the database (ID: %{id})"
+        questionnaires:
+          company_select:
+            create: "Add «%{company}»"
+            placeholder: Search or type the company

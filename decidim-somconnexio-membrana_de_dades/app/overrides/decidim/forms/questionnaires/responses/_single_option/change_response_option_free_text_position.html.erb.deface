@@ -3,5 +3,9 @@
 <% response_options = response.question.response_options.to_a %>
 <% if response.question.id.to_s == Decidim::Somconnexio::MembranaDeDades.company_question_id.to_s %>
   <% response_options = response_options.partition { |response_option| !response_option.free_text }.flatten %>
+  <% unless disabled %>
+    <%= render partial: "decidim/somconnexio/membrana_de_dades/questionnaires/company_select",
+               locals: { question: response.question, response_options:, choice:, field_id:, maxlength: } %>
+  <% end %>
 <% end %>
 <% response_options.each_with_index do |response_option, idx| %>

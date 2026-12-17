@@ -64,3 +64,7 @@ ca:
           value_types:
             category_presenter:
               not_found: "La categoria no s'ha trobat a la base de dades (ID: %{id})"
+        questionnaires:
+          company_select:
+            create: "Afegir «%{company}»"
+            placeholder: "Cerca o escriu l'empresa"
