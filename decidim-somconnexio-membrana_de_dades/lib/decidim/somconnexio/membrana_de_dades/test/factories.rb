@@ -35,4 +35,15 @@ FactoryBot.define do
     organization { company.organization }
     normalized_name { generate_localized_word(:string, skip_injection:) }
   end
+
+  factory :complaint, class: "Decidim::Somconnexio::MembranaDeDades::Complaint" do
+    association :company, :published
+    organization { company.organization }
+    sequence(:number) { |n| n }
+  end
+
+  factory :complaint_call, class: "Decidim::Somconnexio::MembranaDeDades::ComplaintCall" do
+    association :complaint
+    response { association :response }
+  end
 end

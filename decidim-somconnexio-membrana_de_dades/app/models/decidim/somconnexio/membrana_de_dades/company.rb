@@ -30,6 +30,12 @@ module Decidim
                  foreign_key: :decidim_somconnexio_membrana_de_dades_company_id,
                  dependent: :destroy
 
+        has_many :complaints,
+                 class_name: "Decidim::Somconnexio::MembranaDeDades::Complaint",
+                 foreign_key: :decidim_somconnexio_membrana_de_dades_company_id,
+                 inverse_of: :company,
+                 dependent: :restrict_with_error
+
         validates :name, presence: true
         validates :dpo_email, "valid_email_2/email": true, allow_blank: true
         validates :decidim_forms_response_option_id, uniqueness: true, allow_nil: true
