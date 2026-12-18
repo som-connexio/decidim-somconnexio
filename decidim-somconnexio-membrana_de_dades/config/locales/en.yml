@@ -8,6 +8,7 @@ en:
         admin:
           companies:
             actions:
+              complain: Complain
               edit: Edit
               title: Actions
             edit:

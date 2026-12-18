@@ -1,0 +1,17 @@
+<div id="js-generate-complaints-actions" class="hide js-bulk-action-form">
+  <%= form_tag(company_complaints_path(company), method: :post, id: "js-form-generate-complaints", class: "flex align-middle text-center gap-x-4 ml-auto") do %>
+    <div class="hide">
+      <% calls.each do |call| %>
+        <% next if complaint_by_call.key?(call.id) %>
+        <%= check_box_tag "response_ids[]", call.id, false, id: "response_ids_#{call.id}", class: "js-check-all-call-form js-call-form-id-#{call.id}" %>
+      <% end %>
+    </div>
+    <p><%= t("decidim.somconnexio.membrana_de_dades.admin.complaints.bulk_actions.generate.number_of_calls", number: '<span id="js-form-generate-complaints-number"></span>').html_safe %></p>
+
+    <%= submit_tag t("decidim.somconnexio.membrana_de_dades.admin.complaints.bulk_actions.generate.submit"), id: "js-submit-generate-complaints", class: "button button__sm button__secondary" %>
+
+    <button id="js-cancel-generate-complaints" class="button button__sm button__secondary js-cancel-bulk-action" type="button">
+      <%= t("decidim.somconnexio.membrana_de_dades.admin.complaints.bulk_actions.generate.cancel") %>
+    </button>
+  <% end %>
+</div>

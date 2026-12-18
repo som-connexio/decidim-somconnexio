@@ -1,0 +1,69 @@
+<% add_decidim_page_title(t(".title", company: company.name)) %>
+<div class="card">
+  <div class="item_show__header item_show__header--with-action-options">
+    <h1 class="item_show__header-title">
+      <div>
+        <%= t(".title", company: company.name) %>
+        <span id="js-selected-calls-count" class="component-counter" title="<%= t(".selected") %>"></span>
+      </div>
+      <div class="flex items-center gap-x-4">
+        <% if allowed_to? :create, :complaint, company: company %>
+          <%= render partial: "bulk-actions" %>
+        <% end %>
+        <%= link_to t(".back"), companies_path, class: "button button__sm button__secondary" %>
+      </div>
+    </h1>
+  </div>
+
+  <% if calls.any? %>
+    <div class="table-stacked">
+      <table class="table-list">
+        <thead>
+          <tr>
+            <th>
+              <% if calls.any? { |call| complaint_by_call.exclude?(call.id) } %>
+                <%= check_box_tag "calls_bulk", "all", false, class: "js-check-all" %>
+              <% end %>
+            </th>
+            <th><%= t(".call") %></th>
+            <th><%= t(".status") %></th>
+            <th><%= t(".view_complaint") %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% calls.each_with_index do |call, index| %>
+            <% call_complaint = complaint_by_call[call.id] %>
+            <tr data-call-id="<%= call.id %>">
+              <td data-label="">
+                <% unless call_complaint %>
+                  <%= check_box_tag "response_ids_s[]", call.id, false, class: "js-check-all-call js-call-id-#{call.id}" %>
+                <% end %>
+              </td>
+              <td data-label="<%= t(".call") %>">
+                <%= calls.offset_value + index + 1 %> · <%= l call.created_at.to_date, format: :decidim_short %>
+              </td>
+              <td data-label="<%= t(".status") %>">
+                <%= call_complaint ? t(".denounced") : t(".not_denounced") %>
+              </td>
+              <td data-label="<%= t(".view_complaint") %>">
+                <% if call_complaint %>
+                  <%= link_to t(".complaint", number: call_complaint.number), company_complaint_path(company, call_complaint), class: "button button__sm button__transparent-secondary" %>
+                <% else %>
+                  <button type="button" class="button button__sm button__transparent-secondary opacity-50 cursor-not-allowed" disabled>
+                    <%= t(".view_complaint") %>
+                  </button>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <p><%= t(".empty") %></p>
+  <% end %>
+</div>
+
+<%= decidim_paginate calls %>
+
+<%= append_javascript_pack_tag "decidim_somconnexio_membrana_de_dades_admin" %>
