@@ -18,6 +18,8 @@ module Decidim
               create_calls
             end
 
+            ComplaintMailer.complaint_created(complaint).deliver_later
+
             broadcast(:ok, complaint)
           rescue ActiveRecord::RecordInvalid, ActiveRecord::RecordNotUnique
             broadcast(:invalid)
@@ -37,7 +39,10 @@ module Decidim
               form.current_user,
               organization: form.current_organization,
               company:,
-              number: company.complaints.maximum(:number).to_i + 1
+              number: company.next_complaint_number,
+              email_to: company.dpo_email,
+              email_subject: form.email_subject,
+              email_body: form.email_body
             )
           end
 

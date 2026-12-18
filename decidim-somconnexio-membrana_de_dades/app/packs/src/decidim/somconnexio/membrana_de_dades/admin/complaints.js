@@ -1,41 +1,58 @@
 import initBulkSelection from "src/decidim/somconnexio/membrana_de_dades/admin/bulk_selection";
 
+const ROW_CHECKBOX_SELECTOR = ".table-list .js-check-all-call";
+
 document.addEventListener("turbo:load", () => {
-  const formWrapper = document.getElementById("js-generate-complaints-actions");
-  if (!formWrapper) {
-    return;
-  }
-
-  const otherActions = document.getElementById("js-other-actions-wrapper");
-  const numberOfCalls = document.getElementById("js-form-generate-complaints-number");
-  const formCheckboxes = formWrapper.querySelectorAll(".js-check-all-call-form");
-
-  const toggleForm = (visible) => {
-    formWrapper.classList.toggle("hide", !visible);
-    otherActions?.classList.toggle("hide", visible);
-  };
-
-  const syncForm = (selected) => {
-    const ids = new Set(selected.map((checkbox) => checkbox.value));
-    formCheckboxes.forEach((checkbox) => {
-      checkbox.checked = ids.has(checkbox.value);
-    });
-
-    if (numberOfCalls) {
-      numberOfCalls.textContent = selected.length;
-    }
-
-    if (selected.length === 0) {
-      toggleForm(false);
-    }
-  };
-
   initBulkSelection({
-    rowCheckboxSelector: ".table-list .js-check-all-call",
-    counterSelector: "#js-selected-calls-count",
-    onUpdate: syncForm
+    rowCheckboxSelector: ROW_CHECKBOX_SELECTOR,
+    counterSelector: "#js-selected-calls-count"
   });
+});
 
-  document.querySelector('#js-bulk-actions-dropdown button[data-action="generate-complaints"]')?.addEventListener("click", () => toggleForm(true));
-  document.getElementById("js-cancel-generate-complaints")?.addEventListener("click", () => toggleForm(false));
+document.addEventListener("decidim:loaded", () => {
+  document.querySelectorAll('button[data-action="generate-complaints"]').forEach((button) => {
+    const url = button.dataset.generateUrl;
+    const drawer = window.Decidim.currentDialogs[button.dataset.generateDialog];
+    if (!url || !drawer) {
+      return;
+    }
+
+    const container = drawer.dialog.querySelector("#generate-complaints-actions");
+
+    const activateDrawerForm = () => {
+      const form = container.querySelector("#form-generate-complaints");
+      if (!form) {
+        return;
+      }
+
+      form.addEventListener("ajax:success", (event) => {
+        const response = event.detail[0];
+        window.location.href = response.redirect_url;
+      });
+
+      form.addEventListener("ajax:error", (event) => {
+        const response = event.detail[2];
+        container.innerHTML = response.responseText;
+        activateDrawerForm();
+      });
+    };
+
+    const fetchForm = (urlToFetch) => {
+      container.innerHTML = "";
+      container.classList.add("spinner-container");
+      fetch(urlToFetch).then((response) => response.text()).then((html) => {
+        container.innerHTML = html;
+        container.classList.remove("spinner-container");
+        activateDrawerForm();
+      });
+    };
+
+    button.addEventListener("click", () => {
+      const selected = Array.from(document.querySelectorAll(`${ROW_CHECKBOX_SELECTOR}:checked`)).map((checkbox) => checkbox.value);
+      const queryParams = [...new Set(selected)].map((id) => `response_ids[]=${encodeURIComponent(id)}`).join("&");
+
+      fetchForm(`${url}?${queryParams}`);
+      drawer.open();
+    });
+  });
 });

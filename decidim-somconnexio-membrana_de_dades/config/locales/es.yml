@@ -2,6 +2,10 @@
 es:
   activemodel:
     attributes:
+      complaint:
+        email_body: Cuerpo del correo
+        email_subject: Asunto
+        response_ids: Llamadas
       somconnexio/membrana_de_dades/company:
         decidim_somconnexio_membrana_de_dades_company_category_id: Categoría
   decidim:
@@ -13,6 +17,7 @@ es:
         admin:
           companies:
             actions:
+              complain: Denuncias
               edit: Editar la empresa
               title: Acciones
             edit:
@@ -55,12 +60,50 @@ es:
             create:
               not_configured: "No se ha configurado la pregunta de empresa. Contacta con el equipo técnico."
               success: "La sincronización se ha iniciado. Las empresas nuevas aparecerán en la tabla en unos minutos."
+          complaints:
+            create:
+              invalid: Se ha producido un error al generar la denuncia.
+              success: "Se ha generado la Denuncia %{number}"
+            form:
+              default_subject: "Denuncia %{number} - %{company}"
+              dpo_email_missing: La empresa no tiene correo DPD. Añádelo antes de generar la denuncia.
+              email_body: Cuerpo del correo
+              email_subject: Asunto
+              number_of_calls:
+                one: Se generará una denuncia con 1 llamada.
+                other: Se generará una denuncia con %{count} llamadas.
+              recipient: Destinatario
+            index:
+              actions: Acciones
+              back: Volver a la tabla de empresas
+              call: Llamada
+              complaint: "Denuncia %{number}"
+              denounced: Denunciada
+              empty: Todavía no hay llamadas notificadas para esta empresa.
+              generate: Generar denuncias
+              not_denounced: No denunciada
+              selected: seleccionadas
+              status: Estado
+              title: "Tabla de denuncias: %{company}"
+              view_complaint: Ver denuncia
+            new:
+              submit: Generar y enviar
+              title: Generar denuncia
+            show:
+              back: Volver
+              email: Correo enviado
+              email_subject: Asunto
+              generated_at: "Generada el %{date}"
+              recipient: Destinatario
+              title: "Denuncia %{number}: %{company}"
         admin_log:
           company:
             consolidate: "%{user_name} ha consolidado la empresa %{resource_name}"
             create: "%{user_name} ha creado la empresa %{resource_name}"
             delete: "%{user_name} ha eliminado la empresa %{resource_name}"
             update: "%{user_name} ha actualizado la empresa %{resource_name}"
+          complaint:
+            create: "%{user_name} ha generado la %{resource_name}"
           value_types:
             category_presenter:
               not_found: "La categoría no se ha encontrado en la base de datos (ID: %{id})"

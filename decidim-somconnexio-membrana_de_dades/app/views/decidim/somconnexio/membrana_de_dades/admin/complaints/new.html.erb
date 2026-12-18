@@ -1,0 +1,15 @@
+<% add_decidim_page_title(t(".title")) %>
+<div class="item_show__header">
+  <h1 class="item_show__header-title">
+    <%= t(".title") %>
+  </h1>
+</div>
+<%= display_flash_messages %>
+<div>
+  <%= decidim_form_for(@form, url: company_complaints_path(company), method: :post, remote: true, html: { id: "form-generate-complaints", class: "form form-defaults new_complaint complaint_form_admin" }) do |f| %>
+    <%= render partial: "form", object: f %>
+    <div class="flex items-center gap-x-4">
+      <%= f.submit(t(".submit"), id: "js-submit-generate-complaints", class: "button button__sm button__secondary small button--simple absolute top-0 right-0", disabled: company.dpo_email.blank?) %>
+    </div>
+  <% end %>
+</div>

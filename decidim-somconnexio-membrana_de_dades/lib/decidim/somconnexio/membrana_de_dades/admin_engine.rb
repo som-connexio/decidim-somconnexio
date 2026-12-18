@@ -11,7 +11,7 @@ module Decidim
 
         routes do
           resources :companies, only: [:index, :edit, :update] do
-            resources :complaints, only: [:index, :show, :create]
+            resources :complaints, only: [:index, :show, :new, :create]
           end
           resource :companies_synchronization, only: [:create]
           resource :companies_consolidation, only: [:new, :create]

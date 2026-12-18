@@ -8,9 +8,12 @@ module Decidim
           mimic :complaint
 
           attribute :response_ids, [Integer]
+          attribute :email_subject, String
+          attribute :email_body, String
 
-          validates :response_ids, presence: true
+          validates :response_ids, :email_subject, :email_body, presence: true
           validate :calls_reported_and_not_denounced
+          validate :company_has_dpo_email
 
           def company
             context.company
@@ -26,6 +29,12 @@ module Decidim
 
           def calls_reported_and_not_denounced
             errors.add(:response_ids, :invalid) if calls.size != response_ids.uniq.size
+          end
+
+          def company_has_dpo_email
+            return if company.dpo_email.present?
+
+            errors.add(:base, I18n.t("decidim.somconnexio.membrana_de_dades.admin.complaints.form.dpo_email_missing"))
           end
         end
       end

@@ -55,6 +55,10 @@ module Decidim
           Decidim::Somconnexio::MembranaDeDades::AdminLog::CompanyPresenter
         end
 
+        def next_complaint_number
+          complaints.maximum(:number).to_i + 1
+        end
+
         def included_in_question?
           decidim_forms_response_option_id.present?
         end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_18_090100) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_18_150000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "ltree"
   enable_extension "pg_catalog.plpgsql"
@@ -1798,6 +1798,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_18_090100) do
     t.integer "number", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "email_to"
+    t.string "email_subject"
+    t.text "email_body"
     t.index ["decidim_organization_id"], name: "index_membrana_de_dades_complaints_on_organization_id"
     t.index ["decidim_somconnexio_membrana_de_dades_company_id", "number"], name: "index_membrana_de_dades_complaints_on_company_and_number", unique: true
   end

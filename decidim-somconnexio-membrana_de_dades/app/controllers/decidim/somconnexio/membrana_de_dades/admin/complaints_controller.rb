@@ -10,26 +10,37 @@ module Decidim
           helper_method :company, :calls, :complaint_by_call, :complaint
 
           def index
-            enforce_permission_to :read, :complaint, company:
+            enforce_permission_to(:read, :complaint, company:)
           end
 
           def show
-            enforce_permission_to :read, :complaint, company:
+            enforce_permission_to(:read, :complaint, company:)
+          end
+
+          def new
+            enforce_permission_to(:create, :complaint, company:)
+            @form = form(ComplaintForm).from_params(params, company:)
+            @form.email_subject ||= I18n.t("complaints.form.default_subject", scope: "decidim.somconnexio.membrana_de_dades.admin",
+                                                                              number: company.next_complaint_number, company: company.name)
+            render layout: false
           end
 
           def create
-            enforce_permission_to :create, :complaint, company:
+            enforce_permission_to(:create, :complaint, company:)
             @form = form(ComplaintForm).from_params(params, company:)
 
             CreateComplaint.call(@form) do
               on(:ok) do |complaint|
-                flash[:notice] = I18n.t("complaints.create.success", scope: "decidim.somconnexio.membrana_de_dades.admin", number: complaint.number)
-                redirect_to company_complaints_path(company)
+                flash[:notice] = I18n.t("complaints.create.success", scope: "decidim.somconnexio.membrana_de_dades.admin", number: complaint.number) # rubocop:disable Rails/ActionControllerFlashBeforeRender
+                render json: { redirect_url: company_complaints_path(company) }
               end
 
               on(:invalid) do
-                flash[:alert] = I18n.t("complaints.create.invalid", scope: "decidim.somconnexio.membrana_de_dades.admin")
-                redirect_to company_complaints_path(company)
+                flash.now[:alert_html] = Decidim::ValidationErrorsPresenter.new(
+                  I18n.t("complaints.create.invalid", scope: "decidim.somconnexio.membrana_de_dades.admin"),
+                  @form
+                ).message
+                render :new, layout: false, status: :unprocessable_content
               end
             end
           end

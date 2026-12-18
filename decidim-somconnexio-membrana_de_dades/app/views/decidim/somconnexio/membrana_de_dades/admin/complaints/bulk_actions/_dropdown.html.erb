@@ -14,7 +14,7 @@
     class="dropdown dropdown__bottom"
     aria-hidden="true">
     <li class="dropdown__item">
-      <button type="button" class="dropdown__button" data-action="generate-complaints">
+      <button type="button" class="dropdown__button" data-action="generate-complaints" data-generate-url="<%= new_company_complaint_path(company) %>" data-generate-dialog="generate-complaints_drawer">
         <%= t("decidim.somconnexio.membrana_de_dades.admin.complaints.index.generate") %>
       </button>
     </li>

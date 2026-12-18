@@ -10,6 +10,15 @@
   <div class="card-section">
     <p class="p-4"><%= t(".generated_at", date: l(complaint.created_at, format: :decidim_short)) %></p>
 
+    <% if complaint.email_body.present? %>
+      <div class="p-4">
+        <h2 class="h4"><%= t(".email") %></h2>
+        <p><strong><%= t(".recipient") %>:</strong> <%= complaint.email_to %></p>
+        <p><strong><%= t(".email_subject") %>:</strong> <%= complaint.email_subject %></p>
+        <div class="editor-content"><%= decidim_sanitize_editor_admin complaint.email_body %></div>
+      </div>
+    <% end %>
+
     <% complaint.calls.includes(:response).each do |call| %>
       <% participant = Decidim::Forms::Admin::QuestionnaireParticipantPresenter.new(participant: call.response) %>
       <div class="table">
