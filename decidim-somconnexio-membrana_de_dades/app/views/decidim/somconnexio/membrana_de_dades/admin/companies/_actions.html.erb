@@ -11,6 +11,15 @@
           <%= t("actions.edit", scope: "decidim.somconnexio.membrana_de_dades.admin.companies") %>
         <% end %>
       </li>
+
+      <% if allowed_to? :read, :complaint, company: company %>
+        <li class="dropdown__item">
+          <%= link_to company_complaints_path(company), class: "dropdown__button" do %>
+            <%= icon "phone-line" %>
+            <%= t("actions.complain", scope: "decidim.somconnexio.membrana_de_dades.admin.companies") %>
+          <% end %>
+        </li>
+      <% end %>
     </ul>
   </div>
 <% else %>

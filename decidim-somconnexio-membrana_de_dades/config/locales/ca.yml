@@ -2,6 +2,10 @@
 ca:
   activemodel:
     attributes:
+      complaint:
+        email_body: Cos del correu
+        email_subject: Assumpte
+        response_ids: Trucades
       somconnexio/membrana_de_dades/company:
         decidim_somconnexio_membrana_de_dades_company_category_id: Categoria
   decidim:
@@ -13,6 +17,7 @@ ca:
         admin:
           companies:
             actions:
+              complain: Denúncies
               edit: "Edita l'empresa"
               title: Accions
             edit:
@@ -55,12 +60,50 @@ ca:
             create:
               not_configured: "No s'ha configurat la pregunta d'empresa. Contacta amb l'equip tècnic."
               success: "La sincronització s'ha iniciat. Les empreses noves apareixeran a la taula d'aquí a uns minuts."
+          complaints:
+            create:
+              invalid: "S'ha produït un error en generar la denúncia."
+              success: "S'ha generat la Denúncia %{number}"
+            form:
+              default_subject: "Denúncia %{number} - %{company}"
+              dpo_email_missing: "L'empresa no té correu DPD. Afegeix-lo abans de generar la denúncia."
+              email_body: Cos del correu
+              email_subject: Assumpte
+              number_of_calls:
+                one: Es generarà una denúncia amb 1 trucada.
+                other: Es generarà una denúncia amb %{count} trucades.
+              recipient: Destinatari
+            index:
+              actions: Accions
+              back: "Torna a la taula d'empreses"
+              call: Trucada
+              complaint: "Denúncia %{number}"
+              denounced: Denunciada
+              empty: Encara no hi ha trucades notificades per a aquesta empresa.
+              generate: Genera denúncies
+              not_denounced: No denunciada
+              selected: seleccionades
+              status: Estat
+              title: "Taula de denúncies: %{company}"
+              view_complaint: Veu denúncia
+            new:
+              submit: Genera i envia
+              title: Genera denúncia
+            show:
+              back: Torna
+              email: Correu enviat
+              email_subject: Assumpte
+              generated_at: "Generada el %{date}"
+              recipient: Destinatari
+              title: "Denúncia %{number}: %{company}"
         admin_log:
           company:
             consolidate: "%{user_name} ha consolidat l'empresa %{resource_name}"
             create: "%{user_name} ha creat l'empresa %{resource_name}"
             delete: "%{user_name} ha eliminat l'empresa %{resource_name}"
             update: "%{user_name} ha actualitzat l'empresa %{resource_name}"
+          complaint:
+            create: "%{user_name} ha generat la %{resource_name}"
           value_types:
             category_presenter:
               not_found: "La categoria no s'ha trobat a la base de dades (ID: %{id})"

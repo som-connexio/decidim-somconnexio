@@ -1,0 +1,50 @@
+<% add_decidim_page_title(t(".title", number: complaint.number, company: company.name)) %>
+
+<div class="card" id="complaint">
+  <div class="item_show__header">
+    <h1 class="item_show__header-title">
+      <%= t(".title", number: complaint.number, company: company.name) %>
+      <%= link_to t(".back"), company_complaints_path(company), class: "button button__sm button__secondary back" %>
+    </h1>
+  </div>
+  <div class="card-section">
+    <p class="p-4"><%= t(".generated_at", date: l(complaint.created_at, format: :decidim_short)) %></p>
+
+    <% if complaint.email_body.present? %>
+      <div class="p-4">
+        <h2 class="h4"><%= t(".email") %></h2>
+        <p><strong><%= t(".recipient") %>:</strong> <%= complaint.email_to %></p>
+        <p><strong><%= t(".email_subject") %>:</strong> <%= complaint.email_subject %></p>
+        <div class="editor-content"><%= decidim_sanitize_editor_admin complaint.email_body %></div>
+      </div>
+    <% end %>
+
+    <% complaint.calls.includes(:response).each do |call| %>
+      <% participant = Decidim::Forms::Admin::QuestionnaireParticipantPresenter.new(participant: call.response) %>
+      <div class="table">
+        <table class="table-list">
+          <thead>
+            <tr>
+              <th><%= t("session_token", scope: "decidim.forms.user_responses_serializer") %></th>
+              <th><%= t("user_status", scope: "decidim.forms.user_responses_serializer") %></th>
+              <th><%= t("created_at", scope: "decidim.forms.user_responses_serializer") %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><%= participant.session_token %></td>
+              <td><%= participant.status %></td>
+              <td><%= l participant.responded_at, format: :short %></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <dl class="p-4 [&_ul]:list-disc [&_ul]:pl-4">
+        <% participant.responses.each do |response| %>
+          <dt class="font-semibold"><%= response.question %></dt>
+          <dd><%= response.body %></dd>
+        <% end %>
+      </dl>
+    <% end %>
+  </div>
+</div>

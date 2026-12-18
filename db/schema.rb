@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_03_100709) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_18_150000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "ltree"
   enable_extension "pg_catalog.plpgsql"
@@ -1783,6 +1783,28 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_100709) do
     t.index ["decidim_organization_id", "name"], name: "index_membrana_de_dades_company_categories_on_org_and_name", unique: true
   end
 
+  create_table "decidim_somconnexio_membrana_de_dades_complaint_calls", force: :cascade do |t|
+    t.bigint "decidim_somconnexio_membrana_de_dades_complaint_id", null: false
+    t.bigint "decidim_forms_response_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["decidim_forms_response_id"], name: "index_membrana_de_dades_complaint_calls_on_response_id", unique: true
+    t.index ["decidim_somconnexio_membrana_de_dades_complaint_id"], name: "index_membrana_de_dades_complaint_calls_on_complaint_id"
+  end
+
+  create_table "decidim_somconnexio_membrana_de_dades_complaints", force: :cascade do |t|
+    t.bigint "decidim_organization_id", null: false
+    t.bigint "decidim_somconnexio_membrana_de_dades_company_id", null: false
+    t.integer "number", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "email_to"
+    t.string "email_subject"
+    t.text "email_body"
+    t.index ["decidim_organization_id"], name: "index_membrana_de_dades_complaints_on_organization_id"
+    t.index ["decidim_somconnexio_membrana_de_dades_company_id", "number"], name: "index_membrana_de_dades_complaints_on_company_and_number", unique: true
+  end
+
   create_table "decidim_sortitions_sortitions", force: :cascade do |t|
     t.bigint "decidim_component_id"
     t.integer "decidim_proposals_component_id"
@@ -2356,6 +2378,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_100709) do
   add_foreign_key "decidim_somconnexio_membrana_de_dades_company_aliases", "decidim_organizations"
   add_foreign_key "decidim_somconnexio_membrana_de_dades_company_aliases", "decidim_somconnexio_membrana_de_dades_companies"
   add_foreign_key "decidim_somconnexio_membrana_de_dades_company_categories", "decidim_organizations"
+  add_foreign_key "decidim_somconnexio_membrana_de_dades_complaint_calls", "decidim_forms_responses"
+  add_foreign_key "decidim_somconnexio_membrana_de_dades_complaint_calls", "decidim_somconnexio_membrana_de_dades_complaints", on_delete: :cascade
+  add_foreign_key "decidim_somconnexio_membrana_de_dades_complaints", "decidim_organizations"
+  add_foreign_key "decidim_somconnexio_membrana_de_dades_complaints", "decidim_somconnexio_membrana_de_dades_companies"
   add_foreign_key "decidim_static_pages", "decidim_organizations"
   add_foreign_key "decidim_taxonomy_filter_items", "decidim_taxonomies", column: "taxonomy_item_id"
   add_foreign_key "decidim_taxonomy_filters", "decidim_taxonomies", column: "root_taxonomy_id"

@@ -1,4 +1,10 @@
 en:
+  activemodel:
+    attributes:
+      complaint:
+        email_body: Email body
+        email_subject: Subject
+        response_ids: Calls
   decidim:
     admin:
       menu:
@@ -8,6 +14,7 @@ en:
         admin:
           companies:
             actions:
+              complain: Complaints
               edit: Edit
               title: Actions
             edit:
@@ -50,12 +57,50 @@ en:
             create:
               not_configured: The company question is not configured. Please contact the technical team.
               success: The synchronization has started. New companies will appear in the table in a few minutes.
+          complaints:
+            create:
+              invalid: There was a problem generating the complaint.
+              success: "Complaint %{number} has been generated"
+            form:
+              default_subject: "Complaint %{number} - %{company}"
+              dpo_email_missing: The company has no DPO email. Add it before generating the complaint.
+              email_body: Email body
+              email_subject: Subject
+              number_of_calls:
+                one: A complaint with 1 call will be generated.
+                other: A complaint with %{count} calls will be generated.
+              recipient: Recipient
+            index:
+              actions: Actions
+              back: Back to the companies table
+              call: Call
+              complaint: "Complaint %{number}"
+              denounced: Reported
+              empty: There are no notified calls for this company yet.
+              generate: Generate complaints
+              not_denounced: Not reported
+              selected: selected
+              status: Status
+              title: "Complaints table: %{company}"
+              view_complaint: View complaint
+            new:
+              submit: Generate and send
+              title: Generate complaint
+            show:
+              back: Back
+              email: Sent email
+              email_subject: Subject
+              generated_at: "Generated on %{date}"
+              recipient: Recipient
+              title: "Complaint %{number}: %{company}"
         admin_log:
           company:
             consolidate: "%{user_name} consolidated the company %{resource_name}"
             create: "%{user_name} created the company %{resource_name}"
             delete: "%{user_name} deleted the company %{resource_name}"
             update: "%{user_name} updated the company %{resource_name}"
+          complaint:
+            create: "%{user_name} generated the %{resource_name}"
           value_types:
             category_presenter:
               not_found: "The category was not found on the database (ID: %{id})"
