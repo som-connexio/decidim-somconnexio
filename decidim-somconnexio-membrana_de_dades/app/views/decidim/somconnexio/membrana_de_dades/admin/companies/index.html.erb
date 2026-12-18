@@ -53,7 +53,7 @@
                 <%= reported_calls_count.fetch(company.id, 0) %>
               </td>
               <td data-label="<%= t(".reported_complaints") %>">
-                0
+                <%= denounced_calls_count.fetch(company.id, 0) %>
               </td>
               <td data-label="<%= t(".dpo_email") %>">
                 <%= company.dpo_email.presence || t(".pending") %>

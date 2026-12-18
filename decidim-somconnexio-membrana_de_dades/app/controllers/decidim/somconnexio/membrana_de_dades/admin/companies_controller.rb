@@ -7,7 +7,7 @@ module Decidim
         class CompaniesController < ApplicationController
           include Decidim::Paginable
 
-          helper_method :companies, :company, :reported_calls_count, :company_category_options
+          helper_method :companies, :company, :reported_calls_count, :denounced_calls_count, :company_category_options
           before_action(only: :index) { enforce_permission_to :read, :company }
 
           def index; end
@@ -60,6 +60,10 @@ module Decidim
 
           def reported_calls_count
             @reported_calls_count ||= ReportedCallsByCompany.new(companies).query
+          end
+
+          def denounced_calls_count
+            @denounced_calls_count ||= DenouncedCallsByCompany.new(companies).query
           end
         end
       end
